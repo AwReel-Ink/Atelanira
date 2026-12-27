@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atelanira</title>
-<meta name="claude:search" content="Atelanira, l'atelier ocarina : on enregistre ou on importe un air, l'application isole le chant, en détecte les notes, on les corrige sur une grille façon piano roll, puis elle montre où poser les doigts à l'ocarina ou au ukulélé, avec un guide téléchargeable en PDF et un accordeur. Interface d'atelier plein écran sur ordinateur, onglets sur smartphone. Rose et bordeaux, notes jaunes.">
-<meta name="description" content="Capte un air, corrige ses notes et joue-le à l'ocarina ou au ukulélé.">
+<meta name="claude:search" content="Atelanira, l'atelier ocarina : on enregistre ou on importe un air, l'application isole le chant, en détecte les notes, on les corrige sur une grille façon piano roll, puis elle montre où poser les doigts à l'ocarina, à la flûte à bec, au ukulélé, au piano ou à la flûte de pan, avec un guide téléchargeable en PDF et un accordeur. Interface d'atelier plein écran sur ordinateur, onglets sur smartphone. Rose et bordeaux, notes jaunes.">
+<meta name="description" content="Capte un air, corrige ses notes et joue-le à l'ocarina, à la flûte, au ukulélé ou au piano.">
 <meta name="author" content="LEROY Aurélien">
 <meta name="theme-color" content="#5b1137">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelanira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -30,7 +30,7 @@ button:disabled{opacity:.45;cursor:default}button svg,.file svg{width:20px;heigh
 .seg button{background:transparent;color:inherit;border-radius:0;padding:6px 12px}.seg button[aria-pressed=true]{background:var(--sun);color:var(--sunink)}
 input[type=text],select{min-height:var(--tap);border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 12px;max-width:100%}
 input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 14px;border-radius:14px;background:var(--card);color:var(--ink)}
-#toast{position:fixed;left:50%;bottom:110px;translate:-50% 0;z-index:30;max-width:min(92vw,520px);padding:12px 18px;border-radius:16px;background:#fff;color:#35091f;box-shadow:0 6px 30px #0007}
+#toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top,0px));translate:-50% 0;width:max-content;z-index:30;max-width:min(92vw,520px);padding:12px 18px;border-radius:16px;background:#fff;color:#35091f;box-shadow:0 6px 30px #0007}
 .bar{display:flex;gap:8px;align-items:center}
 #app{height:100%}#top{display:flex;align-items:center;gap:14px;background:var(--bg)}#top h1{font-size:26px;font-weight:800;line-height:1}.brand{display:flex;align-items:center;gap:10px;flex:none}.brand svg{width:30px;height:38px}
 #foot{font-size:13px;text-align:center}
@@ -61,7 +61,7 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
 #nav i{position:absolute;height:3px;border-radius:2px;background:#ffd60a}#nav i.q{background:#5cb8ff;height:5px}#nav u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
 #thumb{position:absolute;top:0;bottom:0;min-width:28px;border-radius:8px;background:#ffffff2e;box-shadow:inset 0 0 0 2.5px #fff;cursor:grab}#nav:active #thumb{cursor:grabbing;background:#ffffff47}
 #tools{background:#ffffff1c;border-radius:16px;padding:8px 12px}.sg{background:#5cb8ff;color:#0b1c33}.sg.now{outline:3px solid #fff}#magic[aria-pressed=true]{background:#5cb8ff;color:#0b1c33;box-shadow:none}
-#live{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#ffffff1c;border-radius:16px;padding:6px 10px}#live svg{width:100%;height:66px;display:block}#live button svg{width:20px;height:20px}#livename{font-size:22px;font-weight:800;line-height:1.1}
+#live{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#ffffff1c;border-radius:16px;padding:6px 10px}#live svg{width:100%;height:66px;display:block}#live button svg{width:20px;height:20px}#livehow{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#livename{font-size:22px;font-weight:800;line-height:1.1}
 #big svg{width:100%;height:100%;display:block}#nowname{font-size:clamp(40px,9vw,60px);font-weight:800;line-height:1}
 #cards{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 10px;scrollbar-width:thin}.phrase{display:flex;gap:8px;flex:none}.phrase+.phrase{padding-left:12px;border-left:2px solid var(--line)}
 .c{width:76px;height:auto;padding:8px 6px;border-radius:16px;display:grid;gap:3px;justify-items:center;background:light-dark(#fff,#ffdbe1);color:#35091f;font-size:15px}
@@ -73,6 +73,10 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
 #ocaset,#ukeset{display:grid;gap:14px;justify-items:start}#ocaset>#table,#needle{width:100%}#insts button[aria-pressed=true]{background:var(--sun);color:var(--sunink)}#pickrow select{flex:1}
 #strs button{color:#1c0410;min-width:64px;min-height:52px}#strs button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 #needle{height:26px;border-radius:13px;background:linear-gradient(90deg,var(--card) 44%,#3ddc97 44% 56%,var(--card) 56%);position:relative;max-width:420px}#needle i{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;border-radius:3px;background:var(--ink);left:50%}#tunemsg{font-weight:600;min-height:24px}
+#panset{display:grid;gap:14px;justify-items:start}.f.long{grid-template-columns:minmax(0,1fr)}.hrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}.hrow>span{width:52px}.f .hrow button{width:38px;height:38px;min-width:0;min-height:0;padding:0;border-radius:50%;font-size:13px;background:#fff;color:#35091f;box-shadow:inset 0 0 0 2px #35091f}.f .hrow button.x{background:#35091f;color:#fff}.f .hrow button.half{background:linear-gradient(0deg,#35091f 50%,#fff 50%);color:#c2185b}
+[data-kind=trans] .c,[data-kind=keys] .c,[data-kind=pan] .c{width:124px}[data-kind=trans] .c svg,[data-kind=keys] .c svg,[data-kind=pan] .c svg{width:112px}[data-kind=rec] .c svg{height:92px}
+[data-kind=trans] #live,[data-kind=keys] #live,[data-kind=pan] #live{grid-template-columns:96px minmax(0,1fr) auto}
+dialog{border:0;border-radius:22px;padding:22px;max-width:min(92vw,460px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1c0410aa}dialog>*+*{margin-top:12px}
 #keysinfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}#keysinfo dt{font-weight:600}#keysinfo dd{margin:0}#keysinfo summary{cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -89,8 +93,9 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
   #doigtes{display:none;position:fixed;inset:0 0 0 auto;width:min(760px,70vw);z-index:20;padding:24px;overflow-y:auto;box-shadow:-20px 0 60px #0008}body.fing #doigtes{display:grid;gap:14px;align-content:start}
 }
 @media (min-width:1000px) and (max-height:800px){.c{padding:4px 6px;gap:1px;width:66px;font-size:14px}.c svg{width:36px;height:46px}#big{height:150px}#nowname{font-size:36px}#corriger{padding-block:10px;gap:8px}}
-@media (min-width:1000px) and (max-width:1250px){#app{grid-template-columns:240px minmax(0,1fr) 260px}#top #out label{display:none}#capter,#jouer{padding:12px}}
+@media (min-width:1000px) and (max-width:1250px){#app{grid-template-columns:240px minmax(0,1fr) 260px}#top #out label{display:none}#top #save span,#top #share span{display:none}#capter,#jouer{padding:12px}}
 @media (min-width:1000px) and (max-height:599px){body{overflow:auto}}
+@media (min-width:1251px) and (max-width:1499px){#top #out label,#top #share span{display:none}}
 @media (min-width:1500px){#app{grid-template-columns:330px minmax(0,1fr) 360px}#capter,#jouer{padding:22px}}
 
 /* ===== VERSION SMARTPHONE : un écran par étape, commandes sous le pouce ===== */
@@ -130,7 +135,7 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
     <div class="src">
       <button class="main" id="rec" data-i="mic"><span>Écouter avec le micro</span></button>
       <button class="main p" id="sys" data-i="screen" hidden><span>Capter le son du PC</span></button>
-      <input type="file" id="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.ogg,.aac,.flac,.json"><label class="file" for="file" data-i="file"><span>Importer un fichier</span></label>
+      <input type="file" id="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.ogg,.aac,.flac,.json,.txt"><label class="file" for="file" data-i="file"><span>Importer un fichier</span></label>
     </div>
     <p id="clock" class="small" hidden></p>
     <div id="level" hidden><i></i></div>
@@ -185,15 +190,23 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
   <section id="doigtes" class="view" aria-label="Mes instruments">
     <div class="row"><h2>Mes instruments</h2><button id="fclose" class="p" style="margin-left:auto">Fermer</button></div>
     <div class="row" id="insts" role="group" aria-label="Choisir un instrument"></div>
-    <div class="row"><label for="newinst">Ajouter</label><select id="newinst"><option value="">Choisir un modèle…</option><option value="oca6">Ocarina 6 trous</option><option value="oca4">Ocarina 4 trous</option><option value="uke">Ukulélé</option></select></div>
+    <div class="row"><label for="newinst">Ajouter</label><select id="newinst"><option value="">Choisir un modèle…</option><optgroup label="Ocarinas"><option value="oca4">Pendentif, 4 trous</option><option value="oca6">Pendentif, 6 trous</option><option value="oca10">Patate douce, 10 trous</option><option value="oca12">Patate douce, 12 trous</option></optgroup><optgroup label="Flûtes"><option value="recb">Flûte à bec baroque</option><option value="recg">Flûte à bec allemande</option><option value="pan">Flûte de pan</option></optgroup><optgroup label="Autres"><option value="uke">Ukulélé</option><option value="keys">Piano ou synthé</option></optgroup></select></div>
     <div class="row" id="naming"><label for="iname">Nom</label><input type="text" id="iname" maxlength="40"><button id="idel">Retirer cet instrument</button></div>
     <div id="ocaset">
       <p id="ocamsg"></p>
       <p class="small">Touche les trous pour les boucher ou les ouvrir. Pour vérifier un doigté, appuie sur « Écouter ma note » et souffle : l'application trouve sa hauteur.</p>
-      <div class="row"><label for="base">Note tous trous bouchés</label><select id="base"></select></div>
+      <div class="row"><label for="base" id="baselab">Note tous trous bouchés</label><select id="base"></select></div>
       <div id="table"></div>
-      <div class="row"><button id="fadd">Ajouter un doigté</button><button id="freset">Remettre le tableau de départ</button></div>
+      <div class="row"><button id="fadd">Ajouter un doigté</button><button id="fsharp">Ajouter Sol♯, Do♯ et Ré♯ aigus</button><button id="freset">Remettre le tableau de départ</button></div>
     </div>
+    <div id="panset">
+      <p class="small">Le dessin est vu de ton côté, quand tu tiens la flûte.</p>
+      <div class="row"><label for="ppipes">Nombre de tuyaux</label><select id="ppipes"></select></div>
+      <div class="row"><label for="pkey">Tonalité</label><select id="pkey"><option value="0">Do majeur</option><option value="7">Sol majeur</option><option value="2">Ré majeur</option><option value="5">Fa majeur</option></select></div>
+      <div class="row"><label for="pbase">Note du tuyau le plus long</label><select id="pbase"></select></div>
+      <label class="check"><input type="checkbox" id="pleft"><span>Tuyaux longs à gauche</span></label>
+    </div>
+    <p id="keyset">Rien à régler : le clavier montre la touche à enfoncer, et le Do central est marqué.</p>
     <div id="ukeset">
       <div class="row"><label for="utune">Accordage</label><select id="utune"><option value="std">Standard : Sol Do Mi La</option><option value="low">Standard avec Sol grave</option><option value="bar">Baryton : Ré Sol Si Mi</option></select></div>
       <div class="row"><label for="ufret">Cases utilisées</label><select id="ufret"><option value="5">5, pour débuter</option><option value="7">7</option><option value="12">12</option></select></div>
@@ -212,11 +225,17 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
   <footer id="foot">© 2026 LEROY Aurélien. Tous droits réservés.</footer>
   <nav id="tabs" aria-label="Étapes"><button data-go="capter" data-i="mic"><span>Capter</span></button><button data-go="corriger" data-i="edit"><span>Corriger</span></button><button data-go="jouer" data-i="oca"><span>Jouer</span></button><button data-go="doigtes" data-i="holes"><span>Instruments</span></button></nav>
 </div>
+<dialog id="sharebox" aria-labelledby="sharet"><h2 id="sharet">Partager cet air</h2>
+  <p class="small" id="shareinfo"></p>
+  <label class="check" id="sndrow"><input type="checkbox" id="snd"><span>Joindre le son au fichier<br><span class="small">Pour comparer avec l'original sur l'autre appareil. Fichier plus lourd.</span></span></label>
+  <div class="row"><button class="main" id="sfile" data-i="file"><span>Envoyer le fichier</span></button><button id="slink" data-i="share"><span>Envoyer un lien</span></button><button id="sclose">Fermer</button></div>
+  <p class="small" id="smsg" role="status"></p></dialog>
 <p id="toast" role="status" hidden></p>
 <div id="pool" hidden>
   <div id="cards"></div>
   <div id="out"><label for="title"><b>Titre de l'air</b></label><input type="text" id="title" maxlength="60">
     <button id="save" data-i="save"><span>Enregistrer</span></button><span class="small" id="saved" role="status"></span>
+    <button id="share" data-i="share"><span>Partager</span></button>
     <button class="main" id="pdf" data-i="pdf"><span>Guide en PDF</span></button><div class="seg" id="psize" role="group" aria-label="Taille des doigtés dans le PDF"><button data-v="big">Grand</button><button data-v="small">Petit</button></div><span class="small" id="pmsg" role="status"></span></div>
 </div>
 <script>
@@ -502,12 +521,12 @@ self.GuidePDF = (() => {
   }
 
   // notes : [{ s, d, name, h }] ; h vaut null si l'ocarina n'a pas la note
-  function make(jsPDF, { title, notes, size = 'big', uke: u = null }) {
-    const doc = new jsPDF({ unit: 'mm', format: 'a4' }), z = SIZES[size], M = 14, W = 210 - 2 * M, END = 280, cw = W / z.cols;
+  function make(jsPDF, { title, notes, size = 'big', uke: u = null, legend = null, wide = false }) {
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' }), z = { ...SIZES[size], ...(wide ? size === 'big' ? { cols: 4 } : { cols: 6 } : {}) }, M = 14, W = 210 - 2 * M, END = 280, cw = W / z.cols;
     doc.setProperties({ title });
     let y = heading(doc, title, M, 14, W) + 8;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...INK);
-    const thumbs = notes.some(n => n.h?.length === 6), key = u ? [`Ukulélé, manche vu de face, sillet en haut. Cordes de gauche à droite : ${(u.left ? [...u.names].reverse() : u.names).join(', ')}.`, 'Le rond montre la corde et la case à appuyer. 0 : corde à vide. Plus la barre est longue, plus la note dure.'] : ["Ocarina vu du dessus, embout vers le bas." + (thumbs ? " Les deux trous du bas sont ceux des pouces, sous l'ocarina." : ''), 'Noir : trou bouché. Blanc : trou ouvert. Plus la barre sous la note est longue, plus la note dure.'];
+    const thumbs = notes.some(n => n.h?.length === 6), key = legend ? [...legend] : u ? [`Ukulélé, manche vu de face, sillet en haut. Cordes de gauche à droite : ${(u.left ? [...u.names].reverse() : u.names).join(', ')}.`, 'Le rond montre la corde et la case à appuyer. 0 : corde à vide. Plus la barre est longue, plus la note dure.'] : ["Ocarina vu du dessus, embout vers le bas." + (thumbs ? " Les deux trous du bas sont ceux des pouces, sous l'ocarina." : ''), 'Noir : trou bouché. Blanc : trou ouvert. Plus la barre sous la note est longue, plus la note dure.'];
     if (notes.some(n => !n.h)) key.push("En rouge : note que cet instrument ne peut pas jouer.");
     doc.text(key, M, y); y += key.length * 5 + 2;
     const long = Math.max(.15, notes.map(n => n.d).sort((a, b) => a - b)[Math.floor(notes.length * .8)] || 1);
@@ -521,7 +540,7 @@ self.GuidePDF = (() => {
       prev = n.s + n.d;
       const cx = M + (col + .5) * cw, bw = z.oca * .8, by = y + z.oca + z.name * .36 + 4;
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120, 90, 105); doc.text(String(i + 1), cx - cw / 2 + 1, y + 3);
-      if (u) uke(doc, cx, y, z.oca, n, u); else oca(doc, cx, y, z.oca, n.h);
+      if (legend) { if (n.img) { const k = Math.min((cw - 3) / n.img.w, z.oca / n.img.h), w = n.img.w * k, h = n.img.h * k; doc.addImage(n.img.src, 'PNG', cx - w / 2, y + (z.oca - h) / 2, w, h, n.img.id, 'FAST'); } } else if (u) uke(doc, cx, y, z.oca, n, u); else oca(doc, cx, y, z.oca, n.h);
       doc.setFont('helvetica', 'bold'); doc.setFontSize(z.name); doc.setTextColor(...(n.h ? INK : RED)); doc.text(ascii(n.name), cx, by, { align: 'center' });
       doc.setFillColor(...(n.h ? PLUM : RED)); doc.roundedRect(cx - bw / 2, by + 2, bw * Math.min(1, Math.max(.14, n.d / long)), 1.6, .8, .8, 'F');
       col++;
@@ -542,22 +561,43 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), sec = t => t.toFixed(1).
 
 /* Doigtés de la notice : haut gauche, haut droite, bas gauche, bas droite, pouce gauche, pouce droit. 1 = bouché.
    Le chiffre est l'écart en demi-tons avec le Do grave. */
-const START = [[0,'111111'],[2,'101111'],[4,'111011'],[5,'101011'],[6,'011111'],[7,'001111'],[9,'001011'],[10,'000111'],[11,'010011'],[12,'000011'],[14,'000010'],[16,'000000']];
-const startTable = (base = 72) => START.map(([o, h]) => ({ h, p: base + o }));
+const START = [[0,'111111'],[2,'101111'],[4,'111011'],[5,'101011'],[6,'011111'],[7,'001111'],[8,'011011'],[9,'001011'],[10,'000111'],[11,'010011'],[12,'000011'],[13,'010010'],[14,'000010'],[15,'010000'],[16,'000000']];
+const SHARPS = [[8,'011011'],[13,'010010'],[15,'010000']];
+const rows = (l, base) => l.map(([o, h]) => ({ h, p: base + o })), startTable = (base = 72) => rows(START, base);
+/* Ocarina « patate douce » : pouce, index, majeur, annulaire, auriculaire gauches, puis droits, puis petit trou gauche et droit. */
+const SWEET = [[-3,'111111111111'],[-2,'111111111110'],[-1,'111111111101'],[0,'111111111100'],[1,'111111111001'],[2,'111111111000'],[3,'111111110001'],[4,'111111110000'],[5,'111111100000'],[6,'111111001000'],[7,'111111000000'],[8,'111011001000'],[9,'111011000000'],[10,'110011001000'],[11,'110011000000'],[12,'100011000000'],[13,'000011001000'],[14,'000011000000'],[15,'000010001000'],[16,'000010000000'],[17,'000000000000']];
+/* Flûte à bec : pouce, 1, 2, 3, 4, 5, puis les deux trous du 6 et les deux du 7. 2 = pouce entrouvert. */
+const RECO = [[0,'1111111111'],[1,'1111111110'],[2,'1111111100'],[3,'1111111000'],[4,'1111110000'],[5,'1111101111'],[6,'1111011100'],[7,'1111000000'],[8,'1110111000'],[9,'1110000000'],[10,'1101100000'],[11,'1100000000'],[12,'1010000000'],[13,'0110000000'],[14,'0010000000'],[15,'0011111100'],[16,'2111110000'],[17,'2111101100'],[18,'2111010000'],[19,'2111000000'],[20,'2110100000'],[21,'2110000000'],[22,'2110111100'],[23,'2110110000'],[24,'2100110000'],[26,'2101101100']];
+const GERMAN = { 5: '1111100000', 6: '1111011111', 17: '2111100000', 18: '2111010011' };
 
 /* ---------- instruments ----------
    Pour en ajouter un : un type, des réglages, puis fingers() (notes possibles), pic() (dessin) et how() (consigne). */
 const COLORS = ['#5cb0ff', '#ffd60a', '#ff7d9c', '#3ddc97'], TUNES = { std: [67, 60, 64, 69], low: [55, 60, 64, 69], bar: [50, 55, 59, 64] };
-const model = { oca6: () => ({ type: 'oca', name: 'Ocarina 6 trous', table: startTable() }), oca4: () => ({ type: 'oca', name: 'Ocarina 4 trous', table: startTable().slice(0, 10).map(f => ({ h: f.h.slice(0, 4), p: f.p })) }), uke: () => ({ type: 'uke', name: 'Ukulélé', tune: 'std', frets: 7, left: false }) };
+const oca = (name, shape, table, sys) => ({ type: 'oca', name, shape, table, ...(sys ? { sys } : {}) });
+const model = {
+  oca4: () => oca('Ocarina 4 trous', 'pend', startTable().filter(f => f.p <= 84).map(f => ({ h: f.h.slice(0, 4), p: f.p }))),
+  oca6: () => oca('Ocarina 6 trous', 'pend', startTable()),
+  oca10: () => oca('Ocarina 10 trous', 'trans', rows(SWEET.filter(([o]) => o >= 0 && o !== 1 && o !== 3).map(([o, h]) => [o, h.slice(0, 10)]), 72)),
+  oca12: () => oca('Ocarina 12 trous', 'trans', rows(SWEET, 72)),
+  recb: () => oca('Flûte à bec baroque', 'rec', rows(RECO, 72), 'recb'),
+  recg: () => oca('Flûte à bec allemande', 'rec', rows(RECO.map(([o, h]) => [o, GERMAN[o] || h]), 72), 'recg'),
+  uke: () => ({ type: 'uke', name: 'Ukulélé', tune: 'std', frets: 7, left: false }), keys: () => ({ type: 'keys', name: 'Piano' }),
+  pan: () => ({ type: 'pan', name: 'Flûte de pan', pipes: 22, key: 7, base: 67, left: false })
+};
+const PIPES = [8, 10, 13, 15, 18, 20, 22, 25], VALID = { pend: /^([01]{4}|[01]{6})$/, trans: /^([01]{10}|[01]{12})$/, rec: /^[012][01]{9}$/ };
 const starters = t => [{ id: 'oca6', ...model.oca6(), ...(t?.length ? { table: t } : {}) }, { id: 'uke', ...model.uke() }];
 let insts = starters(), curId = 'oca6';
-const inst = () => insts.find(i => i.id === curId) || insts[0], isUke = () => inst().type === 'uke', opens = () => TUNES[inst().tune];
+const inst = () => insts.find(i => i.id === curId) || insts[0], kind = () => inst().type === 'oca' ? inst().shape || 'pend' : inst().type, isUke = () => kind() === 'uke', plucky = () => ['uke', 'keys'].includes(kind()), opens = () => TUNES[inst().tune];
 function vet(list) {  // instruments lus dans une sauvegarde : on ne garde que ce qui est bien formé
-  return (Array.isArray(list) ? list : []).filter(i => /^\w{1,40}$/.test(i?.id) && (i.type === 'uke' || i.type === 'oca' && Array.isArray(i.table) && i.table.length && i.table.every(f => /^([01]{4}|[01]{6})$/.test(f?.h) && Number.isFinite(f.p)))).map(i => {
+  return (Array.isArray(list) ? list : []).filter(i => /^\w{1,40}$/.test(i?.id) && (['uke', 'keys', 'pan'].includes(i.type) || i.type === 'oca' && Array.isArray(i.table) && i.table.length && i.table.every(f => VALID[i.shape || 'pend']?.test(f?.h) && Number.isFinite(f.p)))).map(i => {
     const b = { id: i.id, type: i.type, name: String(i.name || 'Instrument').slice(0, 40) };
-    return i.type === 'uke' ? { ...b, tune: TUNES[i.tune] ? i.tune : 'std', frets: [5, 7, 12].includes(i.frets) ? i.frets : 7, left: !!i.left } : { ...b, table: i.table.map(f => ({ h: f.h, p: Math.round(f.p) })) };
+    if (i.type === 'keys') return b;
+    if (i.type === 'uke') return { ...b, tune: TUNES[i.tune] ? i.tune : 'std', frets: [5, 7, 12].includes(i.frets) ? i.frets : 7, left: !!i.left };
+    if (i.type === 'pan') return { ...b, pipes: PIPES.includes(i.pipes) ? i.pipes : 22, key: [0, 2, 5, 7].includes(i.key) ? i.key : 7, base: Number.isFinite(i.base) ? clamp(Math.round(i.base), 43, 96) : 67, left: !!i.left };
+    return { ...b, shape: i.shape || 'pend', ...(['recb', 'recg'].includes(i.sys) ? { sys: i.sys } : {}), table: i.table.map(f => ({ h: f.h, p: Math.round(f.p) })) };
   });
 }
+const shut = n => n === 12 ? '111111111100' : '1'.repeat(n), pipes = () => { const { pipes: n, key, base } = inst(), l = []; for (let p = base; l.length < n && p < 128; p++) if ([0, 2, 4, 5, 7, 9, 11].includes((p - key + 120) % 12)) l.push(p); return l; };
 
 /* Air d'exemple : Au clair de la lune (domaine public), avec quelques notes parasites coupées */
 function sample() {
@@ -569,7 +609,7 @@ function sample() {
 }
 
 /* ---------- icônes et version d'écran ---------- */
-const I = { play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>', prev: '<path d="M18 5v14L8 12zM5 5v14"/>', next: '<path d="M6 5v14l10-7zM19 5v14"/>', undo: '<path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/>', plus: '<path d="M12 5v14M5 12h14"/>', zin: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.500 10.5h6"/>', zout: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.800M7.500 10.5h6"/>', wand: '<path d="m4 20 11-11M14 4v3M12.500 5.500h3M20 9v3M18.500 10.500h3M19 3v2M18 4h2"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', file: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M4 15v4h16v-4"/>', screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M10 8v4l4-2z"/>', save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>', pdf: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v4h16v-4"/>', edit: '<path d="M3 7h7M12 12h8M6 17h7" stroke-width="4"/>', oca: '<path d="M12 2.500C16 4.500 20 7.500 20 11.500c0 4-4 5-4.500 9.500h-7C8 16.500 4 15.500 4 11.500c0-4 4-7 8-9z"/><path d="M9 9.500h.01M14.500 9.500h.01M8.500 13.500h.01M15 13.500h.01" stroke-width="3"/>', holes: '<circle cx="7.500" cy="7" r="3.200" fill="currentColor"/><circle cx="16.500" cy="7" r="3.200"/><circle cx="7.500" cy="16" r="3.200" fill="currentColor"/><circle cx="16.500" cy="16" r="3.200" fill="currentColor"/>' };
+const I = { play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>', prev: '<path d="M18 5v14L8 12zM5 5v14"/>', next: '<path d="M6 5v14l10-7zM19 5v14"/>', undo: '<path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/>', plus: '<path d="M12 5v14M5 12h14"/>', zin: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.500 10.5h6"/>', zout: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.800M7.500 10.5h6"/>', wand: '<path d="m4 20 11-11M14 4v3M12.500 5.500h3M20 9v3M18.500 10.500h3M19 3v2M18 4h2"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', file: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M4 15v4h16v-4"/>', screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M10 8v4l4-2z"/>', share: '<path d="M12 15V3M8 7l4-4 4 4M6 11H4v10h16V11h-2"/>', save: '<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>', pdf: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v4h16v-4"/>', edit: '<path d="M3 7h7M12 12h8M6 17h7" stroke-width="4"/>', oca: '<path d="M12 2.500C16 4.500 20 7.500 20 11.500c0 4-4 5-4.500 9.500h-7C8 16.500 4 15.500 4 11.500c0-4 4-7 8-9z"/><path d="M9 9.500h.01M14.500 9.500h.01M8.500 13.500h.01M15 13.500h.01" stroke-width="3"/>', holes: '<circle cx="7.500" cy="7" r="3.200" fill="currentColor"/><circle cx="16.500" cy="7" r="3.200"/><circle cx="7.500" cy="16" r="3.200" fill="currentColor"/><circle cx="16.500" cy="16" r="3.200" fill="currentColor"/>' };
 const icon = (b, k) => { b.querySelector(':scope > svg')?.remove(); b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`); };
 document.querySelectorAll('[data-i]').forEach(b => icon(b, b.dataset.i));
 const lab = (b, t, k) => { const s = b.querySelector(':scope > span'); if (s) s.textContent = t; else b.setAttribute('aria-label', t); if (k) icon(b, k); };
@@ -581,7 +621,36 @@ let psize = 'big', src = 'notes', rate = 1, sens = 'mid', db = null, songId = nu
 
 /* ---------- mémoire ---------- */
 const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const persist = () => LS.set('oca.cur', { S, insts, curId, songId });
+/* Tout est gardé dans IndexedDB : « airs » (notes et corrections), « sons » (extraits audio), « etat » (travail en cours).
+   Si le navigateur la refuse, on se rabat sur localStorage, sans les sons. */
+const IDB = (() => {
+  let p; const open = () => p ??= new Promise((ok, no) => {
+    const q = indexedDB.open('atelanira', 1); q.onerror = () => no(q.error); q.onblocked = () => no(new Error('bloqué')); q.onsuccess = () => { q.result.onversionchange = () => q.result.close(); ok(q.result); };
+    q.onupgradeneeded = () => { const d = q.result; d.createObjectStore('etat'); d.createObjectStore('airs', { keyPath: 'id' }); d.createObjectStore('sons', { keyPath: 'id' }); };
+  });
+  const run = (store, mode, f) => open().then(d => new Promise((ok, no) => { const t = d.transaction(store, mode), q = f(t.objectStore(store)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }));
+  return { get: (s, k) => run(s, 'readonly', o => o.get(k)), all: s => run(s, 'readonly', o => o.getAll()), put: (s, v, k) => run(s, 'readwrite', o => k === undefined ? o.put(v) : o.put(v, k)), del: (s, k) => run(s, 'readwrite', o => o.delete(k)) };
+})();
+let songs = [], idb = false, live = false, saveT = 0;
+const state = () => ({ S, insts, curId, songId });
+const flush = () => { clearTimeout(saveT); saveT = 0; if (!live) return; const v = JSON.parse(JSON.stringify(state())); if (idb) IDB.put('etat', v, 'cur').catch(console.error); else LS.set('oca.cur', v); };
+const persist = () => { if (live && !saveT) saveT = setTimeout(flush, 250); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveT) flush(); }); self.addEventListener('pagehide', () => { if (saveT) flush(); });
+const keepSongs = list => { if (idb) return Promise.all(list.map(s => IDB.put('airs', s))); LS.set('oca.songs', songs); return Promise.resolve(); };
+const dropSong = id => { if (idb) { IDB.del('airs', id).catch(() => {}); IDB.del('sons', id).catch(() => {}); } else LS.set('oca.songs', songs); };
+const small = x => x && Int16Array.from(x, v => clamp(Math.round(v * 32767), -32768, 32767)), wideS = x => x && Float32Array.from(x, v => v / 32767);
+const keepSound = (id, tag) => idb && buf ? IDB.put('sons', { id, tag, buf: small(buf), vox: small(vox) }).catch(console.error) : null;
+async function findSound() {  // remet le son de l'air ouvert, s'il est sur cet appareil
+  const tag = S.snd; if (!idb || !tag) return; const q = tag.startsWith('air:') ? await IDB.get('sons', tag.slice(4)) : await IDB.get('sons', 'cur');
+  if (!q || S.snd !== tag || !tag.startsWith('air:') && q.tag !== tag) return; buf = wideS(q.buf); vox = wideS(q.vox) || null; cache = {}; src = 'both'; draw();
+}
+async function wakeUp() {  // ouverture : lecture d'IndexedDB, et reprise des airs gardés par les anciennes versions
+  try {
+    let cur = await IDB.get('etat', 'cur'); idb = true;
+    if (!await IDB.get('etat', 'migre')) { const have = new Set((await IDB.all('airs')).map(s => s.id)); for (const s of LS.get('oca.songs') || []) if (s?.id && !have.has(s.id)) await IDB.put('airs', s); cur ??= LS.get('oca.cur'); await IDB.put('etat', Date.now(), 'migre'); }
+    songs = (await IDB.all('airs')).sort((a, b) => b.at - a.at); return cur;
+  } catch (e) { console.warn(e); idb = false; songs = LS.get('oca.songs') || []; return LS.get('oca.cur'); }
+}
 const mark = () => { undo.push(JSON.stringify([S.notes, S.shift, magic])); if (undo.length > 80) undo.shift(); redo = []; };
 const swap = (a, b) => { if (!a.length) return; b.push(JSON.stringify([S.notes, S.shift, magic])); [S.notes, S.shift, magic] = JSON.parse(a.pop()); sel = null; draw(); if (magicOn) reveal(); };
 
@@ -593,7 +662,7 @@ function tone(out, p, t, d, vol = .3, pluck = false) {
   o.frequency.value = f; o2.frequency.value = 2 * f; g2.gain.value = p < 60 ? .35 : .1;
   o.connect(g); o2.connect(g2).connect(g); g.connect(out);
   if (pluck) {  // corde pincée : attaque nette puis extinction
-    o.type = 'triangle'; const e = Math.max(d, .25) + .35; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 1.3, t + .006); g.gain.exponentialRampToValueAtTime(.001, t + e);
+    o.type = 'triangle'; const e = Math.max(d, .25) + (kind() === 'keys' ? .7 : .35); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 1.3, t + .006); g.gain.exponentialRampToValueAtTime(.001, t + e);
     for (const x of [o, o2]) { x.start(t); x.stop(t + e + .02); } return [o, o2];
   }
   const e = Math.max(d, .08);
@@ -701,7 +770,7 @@ async function analyse() {
     raw = r; const n = cook();
     if (!n.length) { say("Aucune note trouvée. Essaie un passage où l'air ressort mieux, ou fredonne-le."); return; }
     buf = x; vox = v; magicOn = false; magic = null; cache = {}; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = null; src = 'both';
-    S = { title: full0.name, dur: l, notes: n, shift: 0, shifts: {} }; S.shift = best(); $('title').value = S.title; say(note); if (note) toast(note); go('corriger'); draw(); center();
+    S = { title: full0.name, dur: l, notes: n, shift: 0, shifts: {}, snd: 'cur:' + Date.now() }; keepSound('cur', S.snd); S.shift = best(); $('title').value = S.title; say(note); if (note) toast(note); go('corriger'); draw(); center();
   } catch (e) { console.error(e); say("La détection a échoué. Vérifie ta connexion (le détecteur se télécharge la première fois), puis réessaie avec un extrait plus court."); }
   finally { $('go').disabled = false; }
 }
@@ -718,7 +787,9 @@ function line() {  // une seule note à la fois
   return { out, lost };
 }
 function fingers() {  // hauteur -> doigté ; au ukulélé, toutes les positions possibles
-  if (!isUke()) return new Map(table.map(f => [f.p, f.h]));
+  const k = kind(); if (k === 'keys') return new Map(Array.from({ length: 88 }, (_, i) => [i + 21, { k: i + 21 }]));
+  if (k === 'pan') return new Map(pipes().map((p, n) => [p, { n, p }]));
+  if (k !== 'uke') return new Map([...table].reverse().map(f => [f.p, f.h]));
   const F = new Map(); opens().forEach((o, s) => { for (let f = 0; f <= inst().frets; f++) { const l = F.get(o + f) || []; l.push({ s, f }); F.set(o + f, l); } }); return F;
 }
 function route(G) {  // ukulélé : la position de chaque note, en bougeant la main le moins possible
@@ -917,11 +988,58 @@ function neck(h, small) {  // manche de ukulélé vu de face, sillet en haut
   if (h) { const y = h.f ? Y(h.f - from - .5) : 21; g += `<circle cx="${X(h.s)}" cy="${y}" r="${small ? 27 : 18}" fill="${COLORS[h.s]}" stroke="#1c0410" stroke-width="3"/><text x="${X(h.s)}" y="${y + (small ? 13 : 8)}" text-anchor="middle" font-size="${small ? 37 : 23}" font-weight="800" fill="#1c0410">${h.f}</text>`; }
   return `<svg viewBox="${small ? '0 -10 200 248' : '-24 0 248 266'}" ${small ? 'aria-hidden="true"' : 'role="img" aria-label="Position sur le manche"'}>${g}</svg>`;
 }
+/* trou rempli, ouvert ou à moitié bouché */
+const dot = (x, y, r, v, w = 3, ring = '#1c0410') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${v === '1' ? '#1c0410' : '#fff'}" stroke="${v === '1' ? ring : '#1c0410'}" stroke-width="${w}"/>${v === '2' ? `<path d="M${x - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0z" fill="#1c0410"/>` : ''}`;
+const frame = (box, label, g, small) => `<svg viewBox="${box}" ${small ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`}>${g}</svg>`;
+const SPOTS = [[112,222,15],[196,86,15],[152,70,15],[108,76,15],[66,104,15],[292,222,15],[250,86,15],[292,84,15],[332,96,15],[370,114,14],[150,40,8],[297,55,8]];
+function sweet(h, small) {  // ocarina patate douce, vu par le joueur
+  const n = h?.length ?? table[0]?.h.length ?? 12, d = 'M30 118C30 60 90 24 170 24C270 24 350 52 428 112C440 121 438 132 426 134C340 150 280 176 236 178L228 236H176L172 180C90 178 30 160 30 118Z';
+  let g = `<path d="${d}" fill="${small ? 'none' : '#8f1f54'}" ${small ? 'stroke="currentColor" stroke-width="7"' : ''}/>`; if (!small) g += '<path d="M428 112C440 121 438 132 426 134C340 150 280 176 236 178L228 236H176L172 180C90 178 40 164 31 126C120 170 300 160 428 112Z" fill="#6d1541"/><path d="M58 78Q92 42 150 36" stroke="#ff9db2" stroke-width="6" stroke-linecap="round" fill="none" opacity=".0"/>';
+  g += SPOTS.slice(0, n).map(([x, y, q], i) => dot(x, y, small ? q + (q > 10 ? 5 : 3) : q, h ? h[i] : '0', small ? 5 : 3, i === 0 || i === 5 ? 'currentColor' : '#ff9db2')).join('');
+  if (!small) g += '<g fill="currentColor" font-size="16" font-weight="600" text-anchor="middle"><text x="112" y="258">Pouce gauche</text><text x="292" y="258">Pouce droit</text></g>';
+  return frame(small ? '14 10 436 240' : '10 10 440 258', 'Position des doigts', g, small);
+}
+const RSPOT = [[30,64,11],[80,82,10],[80,113,10],[80,144,10],[80,184,10],[80,214,10],[72,245,7.500],[91,249,5.500],[72,278,7.500],[91,282,5.500]];
+function recorder(h, small) {  // flûte à bec vue de face, pouce dessiné à côté
+  let g = `<path d="M66 34L70 6H90L94 34V60H100V262Q104 292 108 316H52Q56 292 60 262V60H66Z" fill="${small ? 'none' : '#b5703a'}" ${small ? 'stroke="currentColor" stroke-width="4"' : ''}/>`; if (!small) g += '<path d="M88 60H100V262Q104 292 108 316H92Q88 200 88 60Z" fill="#935526"/><path d="M72 40H88V48H72Z" fill="#1c0410"/>';
+  g += RSPOT.map(([x, y, q], i) => dot(x, y, small ? q + 1.500 : q, h ? h[i] : '0', small ? 3 : 2.500, i ? '#ffe1c2' : 'currentColor')).join('');
+  if (!small) g += `<g fill="currentColor" font-size="14" font-weight="600"><text x="30" y="92" text-anchor="middle">Pouce</text>${[82,113,144,184,214,247,280].map((y, i) => `<text x="118" y="${y + 5}">${i + 1}</text>`).join('')}</g>`;
+  return frame(small ? '10 2 110 318' : '0 0 150 320', 'Position des doigts', g, small);
+}
+function board(h, small) {  // clavier : tout l'air sur le grand dessin, une octave sur les cartes
+  const ps = G.map(n => n.q), p = h?.k ?? 60; let lo = Math.floor(p / 12) * 12, oc = 1;
+  if (!small) { const a = Math.floor(Math.min(p, ...ps) / 12) * 12, b = Math.max(p, ...ps); oc = clamp(Math.ceil((b - a + 1) / 12), 2, 3); lo = a; while (p >= lo + oc * 12) lo += 12; }
+  const W = 26, HH = small ? 104 : 150, WH = [0, 2, 4, 5, 7, 9, 11], BL = [[1, 1], [3, 2], [6, 4], [8, 5], [10, 6]]; let g = '', b = '';
+  for (let o = 0; o < oc; o++) { const x0 = o * 7 * W;
+    WH.forEach((k, i) => { const on = h && lo + o * 12 + k === p, x = x0 + i * W; g += `<rect x="${x}" y="0" width="${W}" height="${HH}" rx="3" fill="${on ? '#ff5c86' : '#fff'}" stroke="#1c0410" stroke-width="2"/>`; if (on) g += `<circle cx="${x + W / 2}" cy="${HH - 20}" r="8" fill="#1c0410"/>`; if (!small && !k) g += `<text x="${x + W / 2}" y="${HH + 20}" text-anchor="middle" font-size="13" font-weight="${lo + o * 12 === 60 ? 800 : 400}" fill="currentColor">Do ${o + lo / 12 - 2}</text>`; if (!small && !k && lo + o * 12 === 60) g += `<text x="${x + W / 2}" y="${HH + 36}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">central</text>`; });
+    BL.forEach(([k, i]) => { const on = h && lo + o * 12 + k === p, x = x0 + i * W - 8; b += `<rect x="${x}" y="0" width="16" height="${HH * .62}" rx="2" fill="${on ? '#ff5c86' : '#1c0410'}" stroke="#1c0410" stroke-width="2"/>`; if (on) b += `<circle cx="${x + 8}" cy="${HH * .62 - 14}" r="6" fill="#1c0410"/>`; }); }
+  return frame(`-12 -3 ${oc * 7 * W + 24} ${HH + (small ? 6 : 44)}`, 'Touche à enfoncer', g + b, small);
+}
+function panpipe(h, small) {  // flûte de pan vue par le joueur, tuyaux longs à droite sauf réglage contraire
+  const l = pipes(), n = l.length, W = Math.min(26, 320 / n), H0 = 170; let g = '';
+  l.forEach((p, i) => { const x = (inst().left ? i : n - 1 - i) * W, len = Math.max(26, H0 * 2 ** (-(p - l[0]) / 12)), on = h?.n === i; g += `<rect x="${x + 1}" y="0" width="${W - 2}" height="${len}" rx="${W * .3}" fill="${on ? '#ffd60a' : small ? '#fff' : '#a8642f'}" stroke="#1c0410" stroke-width="${on ? 3.500 : 1.500}"/>`; if (on) g += `<text x="${clamp(x + W / 2, 14, n * W - 14)}" y="${len + (small ? 34 : 24)}" text-anchor="middle" font-size="${small ? 36 : 22}" font-weight="800" fill="currentColor">${i + 1}</text>`; });
+  if (!small) g += `<path d="M-6 14H${n * W + 6}" stroke="#5b2f12" stroke-width="7" stroke-linecap="round"/>`;
+  return frame(`-12 -4 ${n * W + 24} ${H0 + (small ? 42 : 34)}`, 'Tuyau à jouer', g, small);
+}
+const TH = ['pouce gauche', 'index gauche', 'majeur gauche', 'annulaire gauche', 'auriculaire gauche', 'pouce droit', 'index droit', 'majeur droit', 'annulaire droit', 'auriculaire droit'], RN = ['pouce', '1', '2', '3', '4', '5'];
+function spell(h) {  // consigne pour patate douce et flûte à bec
+  if (kind() === 'rec') {
+    const l = RN.map((t, i) => h[i] === '1' ? t : h[i] === '2' ? 'pouce entrouvert' : '').filter(Boolean); for (const [i, t] of [[6, '6'], [8, '7']]) if (h[i] === '1') l.push(h[i + 1] === '1' ? t : t + ' (un seul des deux trous)');
+    return 'Bouche : ' + l.join(', ') + '.';
+  }
+  const up = TH.filter((_, i) => h[i] === '0'), down = TH.filter((_, i) => h[i] === '1'), sub = [h[10] === '1' && 'gauche', h[11] === '1' && 'droit'].filter(Boolean);
+  const a = !down.length ? 'Ouvre tous les trous.' : !up.length ? (h.length === 12 && !sub.length ? 'Bouche tout, sauf les deux petits trous.' : 'Bouche tous les trous.') : up.length <= 4 ? `Lève : ${up.join(', ')}.` : `Garde bouché : ${down.join(', ')}.`;
+  return a + (sub.length && up.length ? ` Bouche aussi le petit trou ${sub.join(' et le ')}.` : sub.length === 1 ? ` Petit trou ${sub[0]} bouché, l'autre ouvert.` : '');
+}
+const DRAW = { uke: neck, trans: sweet, rec: recorder, keys: board, pan: panpipe };
 const FING = ['', 'index', 'majeur', 'annulaire', 'auriculaire'];
-const pic = (h, plain) => isUke() ? neck(h) : big(h, plain), card = h => isUke() ? neck(h, true) : mini(h || '0'.repeat(table[0]?.h.length || 6));
+const pic = (h, plain) => DRAW[kind()]?.(h) ?? big(h, plain), card = h => DRAW[kind()]?.(h, true) ?? mini(h || '0'.repeat(table[0]?.h.length || 6));
 function how(h) {  // consigne en toutes lettres
   if (!h) return "Cet instrument n'a pas cette note.";
   if (isUke()) { const s = nm(opens()[h.s]); return h.f ? `Corde ${s}, case ${h.f}${h.f < 5 ? `, ${FING[h.f]}` : ''}.` : `Corde ${s} à vide.`; }
+  const k = kind(); if (k === 'trans' || k === 'rec') return spell(h);
+  if (k === 'pan') return `Tuyau ${h.n + 1} depuis le plus long.`;
+  if (k === 'keys') return [1, 3, 6, 8, 10].includes(h.k % 12) ? `Touche noire entre ${nm(h.k - 1)} et ${nm(h.k + 1)}.` : `Touche blanche ${full(h.k)}.`;
   const o = HN.filter((_, j) => h[j] === '0'); return !o.length ? 'Bouche tous les trous.' : o.length === h.length ? 'Ouvre tous les trous.' : 'Ouvre : ' + o.join(', ') + '.';
 }
 const HN = ['haut gauche', 'haut droite', 'bas gauche', 'bas droite', 'pouce gauche', 'pouce droit'];
@@ -935,13 +1053,13 @@ function guide() {
   const med = Math.max(.15, out.map(n => n.d).sort((a, b) => a - b)[Math.floor(out.length * .8)] || 1);
   G = out.map(n => { const q = place(n.p + S.shift, F); if (!q.h) miss++; if (q.oct) oct++; return { i: n.i, s: n.s, d: n.d, q: q.p, h: q.h, oct: q.oct }; }); if (isUke()) route(G);
   G.forEach((n, i) => { if (first || n.s - prev > .45) { html += (first ? '' : '</div>') + '<div class="phrase">'; first = false; } prev = n.s + n.d; html += `<button class="c${n.h ? '' : ' no'}" data-g="${i}" aria-label="${nm(n.q)}. ${how(n.h)}">${n.h ? card(n.h) : card(null).replace('<svg', '<svg opacity=".25"')}<span>${nm(n.q)}</span><span class="len" style="width:${clamp(n.d / med * 100, 14, 100)}%"></span></button>`; });
-  $('cards').innerHTML = html + (first ? '' : '</div>');
+  document.body.dataset.kind = kind(); $('cards').innerHTML = html + (first ? '' : '</div>');
   $('tval').textContent = S.shift === 0 ? 'originale' : (S.shift > 0 ? '+' : '−') + Math.abs(S.shift) + ' demi-ton' + (Math.abs(S.shift) > 1 ? 's' : '');
   const m = ['Hauteur ' + (S.shift ? 'décalée pour cet instrument.' : "d'origine."), `${G.length - miss} note${G.length - miss > 1 ? 's' : ''} sur ${G.length} jouable${G.length - miss > 1 ? 's' : ''}.`];
   if (oct) m.push(`${oct} changée${oct > 1 ? 's' : ''} d'octave pour rentrer.`); if (miss) m.push('Touche celles en rouge pour les retrouver dans la grille et les corriger.'); if (lost) m.push(`${lost} jouée${lost > 1 ? 's' : ''} en même temps qu'une autre : seule la plus aiguë est gardée.`); 
   $('fit').textContent = m.join(' '); const at = magicOn ? S.notes.indexOf(lastNote()) : sel ?? -1, k = at < 0 ? -1 : G.findIndex(n => n.i === at); show(clamp(k >= 0 ? k : cur, G.length ? 0 : -1, G.length - 1));
 }
-$('cards').onclick = e => { const b = e.target.closest('.c'); if (!b) return; stop(); if (magicOn) { show(+b.dataset.g); if (G[cur].h) beep(G[cur].q, isUke()); return; } choose(+b.dataset.g, true); if (!G[cur].h) go('corriger'); };
+$('cards').onclick = e => { const b = e.target.closest('.c'); if (!b) return; stop(); if (magicOn) { show(+b.dataset.g); if (G[cur].h) beep(G[cur].q, plucky()); return; } choose(+b.dataset.g, true); if (!G[cur].h) go('corriger'); };
 const turn = d => () => { mark(); S.shift = clamp(S.shift + d, -48, 48); draw(); };
 $('tup').onclick = turn(1); $('tdown').onclick = turn(-1); $('tbest').onclick = () => { mark(); S.shift = best(); draw(); };
 /* le guide et la grille avancent ensemble */
@@ -954,12 +1072,12 @@ function cue(t) {  // instant t : curseur, note éclairée dans la grille, doigt
   document.querySelector('#grid .n.play')?.classList.remove('play'); el?.classList.add('play'); row(S.notes[G[g].i]);
 }
 function choose(g, sound) {  // sélectionne la note du guide dans la grille, prête à être corrigée, sans la couper
-  const c = G[g]; if (!c) return; cur = g; sel = c.i; const n = S.notes[c.i]; head = n.s; draw(); row(n); moveHead(n.s, true); if (sound) beep(c.h ? c.q : n.p + S.shift, isUke());
+  const c = G[g]; if (!c) return; cur = g; sel = c.i; const n = S.notes[c.i]; head = n.s; draw(); row(n); moveHead(n.s, true); if (sound) beep(c.h ? c.q : n.p + S.shift, plucky());
 }
 const halt = () => { const g = cur, h = head; stop(); if (!magicOn && G[g] && h >= G[g].s - .02) choose(g); };
 const playGuide = () => {
   if (player) { halt(); return; } if (!G.length) return; const l = G.at(-1), from = head > l.s + l.d - .05 ? 0 : head;
-  start({ from, notes: G.filter(n => n.h).map(n => ({ ...n, p: n.q })), orig: null, r: rate, pluck: isUke(), end: l.s + l.d + .15, tick: cue, done: () => { if (head > l.s + l.d - .05) moveHead(0, true); } });
+  start({ from, notes: G.filter(n => n.h).map(n => ({ ...n, p: n.q })), orig: null, r: rate, pluck: plucky(), end: l.s + l.d + .15, tick: cue, done: () => { if (head > l.s + l.d - .05) moveHead(0, true); } });
   lab($('gplay'), 'Arrêter', 'stop'); lab($('gplay2'), 'Arrêter', 'stop'); wake(true);
 };
 $('gplay').onclick = $('gplay2').onclick = playGuide;
@@ -977,28 +1095,54 @@ async function give(filename, data) {
 
 /* ---------- PDF ---------- */
 $('psize').onclick = e => { const v = e.target.dataset.v; if (v) { psize = v; segs(); } };
+const LEGEND = {
+  trans: () => ["Ocarina vu par le joueur, embout vers toi. Les deux trous du bas sont ceux des pouces, dessous.", 'Noir : trou bouché. Blanc : trou ouvert. Plus la barre sous la note est longue, plus la note dure.'],
+  rec: () => ['Flûte à bec vue de face. Le trou dessiné à gauche est celui du pouce, derrière.', 'Noir : bouché. Blanc : ouvert. À moitié noir : pouce entrouvert. Plus la barre est longue, plus la note dure.'],
+  keys: () => ["Une octave du clavier, avec la touche à enfoncer en rose.", 'Plus la barre sous la note est longue, plus la note dure.'],
+  pan: () => [`Flûte de pan vue par le joueur : ${inst().pipes} tuyaux, les longs à ${inst().left ? 'gauche' : 'droite'}.`, 'Le numéro compte depuis le tuyau le plus long. Plus la barre est longue, plus la note dure.']
+};
+async function pictures(list) {  // un dessin par doigté différent, réutilisé dans tout le PDF
+  const seen = new Map();
+  for (const n of list) { if (!n.h) continue; const id = JSON.stringify(n.h);
+    if (!seen.has(id)) { const svg = card(n.h), [, , w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), k = 460 / Math.max(w, h), c = document.createElement('canvas'), im = new Image(); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${c.width}" height="${c.height}" color="#1c0410" font-family="sans-serif" `)); await im.decode();
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); seen.set(id, { src: c.toDataURL('image/png'), w, h, id: 'd' + seen.size }); }
+    n.img = seen.get(id); }
+}
 $('pdf').onclick = async () => {
   const t = $('title').value.trim() || 'Sans titre', m = x => $('pmsg').textContent = x; if (!G.length) { m('Garde au moins une note avant.'); return; }
-  const list = G.map(n => ({ s: n.s, d: n.d, name: nm(n.q), h: n.h })); $('pdf').disabled = true; m('Préparation du PDF…');
+  const list = G.map(n => ({ s: n.s, d: n.d, name: nm(n.q), h: n.h })), me = kind(), pictured = !['pend', 'uke'].includes(me); $('pdf').disabled = true; m('Préparation du PDF…');
   try {
     if (!self.jspdf) await script('lib/jspdf.umd.min.js');
-    const doc = GuidePDF.make(self.jspdf.jsPDF, { title: t, notes: list, size: psize, uke: isUke() ? { names: opens().map(nm).map(x => x.replace('♯', '#')), colors: COLORS, left: inst().left } : null });
-    m(await give((t.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() || 'Air') + (isUke() ? ' - ukulélé.pdf' : ' - ocarina.pdf'), doc.output('blob')) ? 'PDF prêt.' : NODL);
+    if (pictured) await pictures(list);
+    const doc = GuidePDF.make(self.jspdf.jsPDF, { title: t, notes: list, size: psize, legend: pictured ? LEGEND[me]() : null, wide: ['trans', 'keys', 'pan'].includes(me), uke: isUke() ? { names: opens().map(nm).map(x => x.replace('♯', '#')), colors: COLORS, left: inst().left } : null });
+    m(await give((t.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() || 'Air') + ` - ${me === 'pan' ? 'flûte de pan' : me === 'keys' ? 'piano' : me === 'rec' ? 'flûte à bec' : me === 'uke' ? 'ukulélé' : 'ocarina'}.pdf`, doc.output('blob')) ? 'PDF prêt.' : NODL);
   } catch (e) { console.error(e); m(e?.code === 'declined' ? '' : e?.code === 'rate_limited' ? 'Une demande est déjà ouverte. Attends un instant, puis réessaie.' : e?.code ? "Le téléchargement n'a pas marché ici. Ouvre la page dans un navigateur sur ordinateur." : "Le PDF n'a pas pu être créé. Vérifie ta connexion, puis réessaie."); }
   finally { $('pdf').disabled = false; }
 };
 
 /* ---------- doigtés ---------- */
-for (let p = 57; p <= 96; p++) $('base').add(new Option(full(p), p));
+for (let p = 48; p <= 96; p++) $('base').add(new Option(full(p), p));
 function fdraw() {
-  const u = isUke(), me = inst(); $('pick').replaceChildren(...insts.map(i => new Option(i.name, i.id))); $('pick').value = me.id;
+  const u = isUke(), me = inst(); $('pick').replaceChildren(...insts.map(i => new Option(i.name, i.id)), new Option('Ajouter un instrument…', '+')); $('pick').value = me.id;
   $('insts').replaceChildren(...insts.map(i => { const b = document.createElement('button'); b.textContent = i.name; b.dataset.id = i.id; b.setAttribute('aria-pressed', i === me); return b; }));
   if (document.activeElement !== $('iname')) $('iname').value = me.name; $('idel').disabled = insts.length < 2; delete $('idel').dataset.sure; $('idel').textContent = 'Retirer cet instrument';
-  $('ocaset').hidden = u; $('ukeset').hidden = !u;
+  $('ocaset').hidden = me.type !== 'oca'; $('ukeset').hidden = !u; $('panset').hidden = me.type !== 'pan'; $('keyset').hidden = me.type !== 'keys';
   if (u) { $('utune').value = me.tune; $('ufret').value = me.frets; $('uleft').checked = me.left; strs(); return; }
-  $('ocamsg').textContent = me.id === 'oca6' ? 'Tableau repris de la notice de ton ocarina 6 trous : la gamme de Do, plus le Fa♯ et le Si♭.' : "Doigtés courants pour ce modèle, à comparer avec sa notice : l'ordre des trous peut changer d'un ocarina à l'autre.";
-  table.sort((a, b) => a.p - b.p); $('base').value = table.find(f => /^1+$/.test(f.h))?.p ?? '';
-  $('table').innerHTML = table.map((f, i) => `<div class="f" data-f="${i}"><div class="h">${[...f.h].map((v, j) => `<button data-h="${j}" class="${v === '1' ? 'x' : ''}${j > 3 ? ' th' : ''}" aria-pressed="${v === '1'}" aria-label="${HN[j]}"></button>`).join('')}</div><div><div class="row"><button data-d="-1" aria-label="Note plus grave">−</button><b>${full(f.p)}</b><button data-d="1" aria-label="Note plus aiguë">+</button></div><div class="row" style="margin-top:8px"><button data-mic>Écouter ma note</button><button data-rm aria-label="Supprimer ce doigté">Retirer</button></div></div></div>`).join('');
+  if (me.type === 'pan') { $('ppipes').value = me.pipes; $('pkey').value = me.key; $('pbase').value = me.base; $('pleft').checked = me.left; return; }
+  if (me.type !== 'oca') return; const k = kind();
+  $('ocamsg').textContent = me.id === 'oca6' ? 'Doigtés de la notice de ton ocarina 6 trous.' + (table.some(f => f.h === '011011') ? ' Le Sol♯, le Do♯ et le Ré♯ aigus viennent d\'un tableau courant : vérifie-les à l\'oreille.' : ' Trois doigtés courants manquent sur la notice : tu peux les ajouter plus bas.')
+    : k === 'rec' ? (me.sys === 'recg' ? 'Doigtés allemands' : 'Doigtés baroques') + ". Regarde les trous 4 et 5 : si le 5 est plus petit que le 4, ta flûte est allemande ; si c'est le 4, elle est baroque. Pour une flûte alto, choisis Fa 3 comme note la plus grave."
+    : k === 'trans' ? "Doigtés courants d'un ocarina en Do" + (table[0].h.length === 10 ? ", sans le Do♯ ni le Ré♯ graves, dont le doigté change d'un modèle à l'autre." : '.') + ' À comparer avec sa notice, surtout pour les dièses et les petits trous.' : "Doigtés courants pour ce modèle, à comparer avec sa notice.";
+  $('baselab').textContent = table[0]?.h.length === 12 ? 'Note tout bouché, sauf les petits trous' : 'Note tous trous bouchés'; $('fsharp').hidden = !(k === 'pend' && table[0]?.h.length === 6 && SHARPS.some(([, h]) => !table.some(f => f.h === h)));
+  table.sort((a, b) => a.p - b.p); $('base').value = table.find(f => f.h === shut(f.h.length))?.p ?? '';
+  $('table').innerHTML = table.map((f, i) => k !== 'pend' ? `<div class="f long" data-f="${i}"><div>${holes(f.h, k)}</div>${side(f)}</div>` : `<div class="f" data-f="${i}"><div class="h">${[...f.h].map((v, j) => `<button data-h="${j}" class="${v === '1' ? 'x' : ''}${j > 3 ? ' th' : ''}" aria-pressed="${v === '1'}" aria-label="${HN[j]}"></button>`).join('')}</div>${side(f)}</div>`).join('');
+}
+const side = f => `<div><div class="row"><button data-d="-1" aria-label="Note plus grave">−</button><b>${full(f.p)}</b><button data-d="1" aria-label="Note plus aiguë">+</button></div><div class="row" style="margin-top:8px"><button data-mic>Écouter ma note</button><button data-rm aria-label="Supprimer ce doigté">Retirer</button></div></div>`;
+function holes(h, k) {  // trous à cocher, une ligne par main
+  const b = (i, t, l) => `<button data-h="${i}" class="${h[i] === '1' ? 'x' : h[i] === '2' ? 'half' : ''}" aria-pressed="${h[i] === '2' ? 'mixed' : h[i] === '1'}" aria-label="${l}">${t}</button>`;
+  if (k === 'rec') return `<div class="hrow"><span>Gauche</span>${b(0, 'P', 'pouce')}${[1, 2, 3].map(i => b(i, i, 'trou ' + i)).join('')}</div><div class="hrow" style="margin-top:4px"><span>Droite</span>${b(4, 4, 'trou 4')}${b(5, 5, 'trou 5')}${b(6, 6, 'trou 6, grand')}${b(7, '6′', 'trou 6, petit')}${b(8, 7, 'trou 7, grand')}${b(9, '7′', 'trou 7, petit')}</div>`;
+  const L = ['P', 'I', 'M', 'A', 'a'], n = h.length === 12; return [0, 5].map((o, m) => `<div class="hrow" style="margin-top:4px"><span>${m ? 'Droite' : 'Gauche'}</span>${L.map((t, i) => b(o + i, t, TH[o + i])).join('')}${n ? b(10 + m, '·', 'petit trou ' + (m ? 'droit' : 'gauche')) : ''}</div>`).join('');
 }
 const bind = () => { curId = inst().id; table = inst().table || []; };
 const cfg = () => { fdraw(); draw(); db?.doc('config/instruments').set({ list: JSON.parse(JSON.stringify(insts)) }).catch(() => {}); };
@@ -1007,11 +1151,16 @@ function use(id) {  // change d'instrument ; chaque air garde un décalage par i
   if (id === curId || !insts.some(i => i.id === id)) return; stop(); untune(); (S.shifts ??= {})[curId] = S.shift; curId = id; bind(); reshift(S.shifts[id] ?? best()); fdraw(); draw();
 }
 const retune = f => { stop(); untune(); f(inst()); S.shift = best(); cfg(); };
-$('pick').onchange = e => use(e.target.value); $('insts').onclick = e => { const b = e.target.closest('button'); if (b) use(b.dataset.id); };
+$('pick').onchange = e => { if (e.target.value !== '+') { use(e.target.value); return; } e.target.value = curId; if (wide.matches) document.body.classList.add('fing'); else go('doigtes'); $('newinst').focus(); }; $('insts').onclick = e => { const b = e.target.closest('button'); if (b) use(b.dataset.id); };
 $('newinst').onchange = e => { const k = e.target.value; e.target.value = ''; if (!model[k]) return; const i = { id: 'i' + Date.now().toString(36), ...model[k]() }; let n = 2; const base = i.name; while (insts.some(x => x.name === i.name)) i.name = base + ' (' + n++ + ')'; insts.push(i); use(i.id); cfg(); $('iname').focus(); $('iname').select(); };
 $('iname').onchange = e => { inst().name = e.target.value.trim() || 'Instrument'; cfg(); };
 $('idel').onclick = e => { if (insts.length < 2) return; if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Retirer pour de bon ?'; return; } const old = curId; use(insts.find(i => i.id !== old).id); insts = insts.filter(i => i.id !== old); delete S.shifts[old]; cfg(); };
 $('utune').onchange = e => retune(i => { i.tune = e.target.value; }); $('ufret').onchange = e => retune(i => { i.frets = +e.target.value; }); $('uleft').onchange = e => { inst().left = e.target.checked; cfg(); };
+
+for (const n of PIPES) $('ppipes').add(new Option(n, n)); for (let p = 43; p <= 96; p++) $('pbase').add(new Option(full(p), p));
+$('ppipes').onchange = e => retune(i => { i.pipes = +e.target.value; }); $('pbase').onchange = e => retune(i => { i.base = +e.target.value; }); $('pleft').onchange = e => { inst().left = e.target.checked; cfg(); };
+$('pkey').onchange = e => retune(i => { i.key = +e.target.value; i.base = 60 + i.key; });
+$('fsharp').onclick = () => { const b = table.find(f => f.h === '111111')?.p ?? 72; for (const [o, h] of SHARPS) if (!table.some(f => f.h === h)) table.push({ h, p: b + o }); S.shift = best(); cfg(); };
 
 /* accordeur du ukulélé */
 let tuning = null, aim = null;
@@ -1031,7 +1180,7 @@ $('tune').onclick = async () => {
 let hearing = false;
 $('table').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const f = table[+b.closest('.f').dataset.f], d = b.dataset;
-  if (d.h != null) { const h = [...f.h]; h[d.h] = h[d.h] === '1' ? '0' : '1'; f.h = h.join(''); }
+  if (d.h != null) { const h = [...f.h], half = kind() === 'rec' && d.h === '0'; h[d.h] = h[d.h] === '1' ? (half ? '2' : '0') : h[d.h] === '2' ? '0' : '1'; f.h = h.join(''); }
   else if (d.d) f.p = clamp(f.p + +d.d, 48, 108);
   else if ('rm' in d) { if (table.length > 1) table.splice(table.indexOf(f), 1); }
   else {
@@ -1043,35 +1192,85 @@ $('table').onclick = async e => {
   }
   cfg();
 };
-$('base').onchange = e => { const o = table.find(f => /^1+$/.test(f.h))?.p ?? table[0]?.p ?? 72, k = +e.target.value - o; table.forEach(f => f.p += k); S.shift = best(); cfg(); };
-$('fadd').onclick = () => { table.push({ h: '1'.repeat(table[0]?.h.length || 6), p: (table.at(-1)?.p ?? 71) + 1 }); cfg(); }; $('freset').onclick = () => { const n = table[0]?.h.length || 6; inst().table = table = model[n === 4 ? 'oca4' : 'oca6']().table; cfg(); };
+$('base').onchange = e => { const o = table.find(f => f.h === shut(f.h.length))?.p ?? table[0]?.p ?? 72, k = +e.target.value - o; table.forEach(f => f.p += k); S.shift = best(); cfg(); };
+$('fadd').onclick = () => { table.push({ h: shut(table[0]?.h.length || 6), p: (table.at(-1)?.p ?? 71) + 1 }); cfg(); }; $('freset').onclick = () => { const n = table[0]?.h.length || 6; inst().table = table = model[kind() === 'rec' ? inst().sys || 'recb' : 'oca' + n]().table; S.shift = best(); cfg(); };
 
 /* ---------- mes airs ---------- */
-let songs = LS.get('oca.songs') || [];
+let opening; const opened = new Promise(r => { opening = r; });
 function lib() {
   $('nosong').hidden = !!songs.length; $('backup').disabled = !songs.length; $('songs').textContent = '';
-  for (const s of songs) { const w = document.createElement('span'), a = document.createElement('button'), x = document.createElement('button'); a.textContent = s.title; a.onclick = () => { stop(); buf = raw = vox = null; magicOn = false; magic = null; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = s.id; S = JSON.parse(JSON.stringify({ title: s.title, dur: s.dur, notes: s.notes, shift: s.shift, shifts: s.shifts || {} })); S.shift = S.shifts[curId] ?? (curId === (s.inst || 'oca6') ? s.shift : best()); $('title').value = S.title; go('corriger'); draw(); center(); }; x.textContent = '×'; x.setAttribute('aria-label', 'Supprimer ' + s.title); x.onclick = () => { if (x.dataset.sure) { songs = songs.filter(q => q !== s); LS.set('oca.songs', songs); db?.doc('songs/' + s.id).delete().catch(() => {}); if (songId === s.id) songId = null; lib(); } else { x.dataset.sure = 1; x.textContent = 'Supprimer ?'; } }; w.append(a, x); $('songs').append(w); }
+  for (const s of songs) { const w = document.createElement('span'), a = document.createElement('button'), x = document.createElement('button'); a.textContent = s.title; a.onclick = () => pull(s); x.textContent = '×'; x.setAttribute('aria-label', 'Supprimer ' + s.title); x.onclick = () => { if (x.dataset.sure) { songs = songs.filter(q => q !== s); dropSong(s.id); db?.doc('songs/' + s.id).delete().catch(() => {}); if (songId === s.id) songId = null; lib(); } else { x.dataset.sure = 1; x.textContent = 'Supprimer ?'; } }; w.append(a, x); $('songs').append(w); }
 }
+function pull(s) {  // ouvre un air enregistré, avec son son s'il est sur l'appareil
+  stop(); buf = raw = vox = null; magicOn = false; magic = null; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = s.id;
+  S = JSON.parse(JSON.stringify({ title: s.title, dur: s.dur, notes: s.notes, shift: s.shift, shifts: s.shifts || {}, snd: 'air:' + s.id })); S.shift = S.shifts[curId] ?? (curId === (s.inst || 'oca6') ? s.shift : best());
+  $('title').value = S.title; go('corriger'); draw(); center(); findSound().catch(console.error);
+}
+const snap = () => ({ id: songId, title: $('title').value.trim() || 'Sans titre', dur: S.dur, shift: S.shift, inst: curId, shifts: { ...S.shifts, [curId]: S.shift }, at: Date.now(), notes: S.notes.map(n => ({ s: +n.s.toFixed(3), d: +n.d.toFixed(3), p: n.p, a: +n.a.toFixed(2), on: !!n.on })) });
 $('title').oninput = () => { S.title = $('title').value; persist(); };
 $('save').onclick = async () => {
-  songId ??= 's' + Date.now().toString(36); const s = { id: songId, title: $('title').value.trim() || 'Sans titre', dur: S.dur, shift: S.shift, inst: curId, shifts: { ...S.shifts, [curId]: S.shift }, at: Date.now(), notes: S.notes.map(n => ({ s: +n.s.toFixed(3), d: +n.d.toFixed(3), p: n.p, a: +n.a.toFixed(2), on: !!n.on })) };
-  songs = [s, ...songs.filter(q => q.id !== s.id)]; LS.set('oca.songs', songs); lib(); persist(); $('saved').textContent = 'Enregistrement…';
+  songId ??= 's' + Date.now().toString(36); const s = snap(); $('saved').textContent = 'Enregistrement…'; songs = [s, ...songs.filter(q => q.id !== s.id)];
+  try { await keepSongs([s]); if (buf) { S.snd = 'air:' + s.id; await keepSound(s.id, S.snd); } } catch (e) { console.error(e); $('saved').textContent = "L'air n'a pas pu être enregistré : l'appareil n'a peut-être plus de place."; return; }
+  lib(); persist();
   try { if (db) await db.doc('songs/' + s.id).set(s); $('saved').textContent = db ? 'Enregistré.' : 'Enregistré sur cet appareil.'; navigator.storage?.persist?.(); } catch { $('saved').textContent = 'Enregistré sur cet appareil seulement.'; }
 };
-$('backup').onclick = async () => { try { if (!await give('Atelanira - mes airs.json', new Blob([JSON.stringify({ app: 'Atelanira', v: 2, songs, insts })], { type: 'application/json' }))) toast(NODL); } catch (e) { if (e?.code !== 'declined') toast(NODL); } };
-async function restore(f) {  // fichier « mes airs » d'un autre appareil
-  let d; try { d = JSON.parse(await f.text()); } catch {}
-  const ok = (d?.songs || []).filter(s => typeof s?.id === 'string' && /^\w{1,40}$/.test(s.id) && +s.dur > 0 && Array.isArray(s.notes) && s.notes.every(n => [n.s, n.d, n.p, n.a].every(Number.isFinite)));
-  if (d?.app !== 'Atelanira' || !ok.length) { say("Ce fichier ne contient pas d'airs Atelanira."); return; }
-  const clean = ok.map(s => ({ id: s.id, title: String(s.title || 'Sans titre').slice(0, 60), dur: +s.dur, shift: Math.round(+s.shift || 0), inst: /^\w{1,40}$/.test(s.inst) ? s.inst : 'oca6', shifts: Object.fromEntries(Object.entries(s.shifts || {}).filter(([k, v]) => /^\w{1,40}$/.test(k) && Number.isFinite(v)).map(([k, v]) => [k, Math.round(v)])), at: +s.at || Date.now(), notes: s.notes.map(n => ({ s: n.s, d: n.d, p: Math.round(n.p), a: n.a, on: !!n.on })) }));
-  songs = [...clean, ...songs.filter(q => !clean.some(s => s.id === q.id))].sort((a, b) => b.at - a.at); LS.set('oca.songs', songs); lib();
-  const more = vet(d.insts || (d.table ? [{ id: 'oca6', type: 'oca', name: inst().id === 'oca6' ? inst().name : 'Ocarina 6 trous', table: d.table }] : []));
-  if (more.length) { insts = [...insts.map(i => more.find(m => m.id === i.id) || i), ...more.filter(m => !insts.some(i => i.id === m.id))]; bind(); cfg(); }
-  if (db) for (const s of clean) await db.doc('songs/' + s.id).set(s).catch(() => {}); say(clean.length > 1 ? clean.length + ' airs importés.' : 'Un air importé.');
+$('backup').onclick = async () => { try { if (!await give('Atelanira - mes airs.txt', new Blob([JSON.stringify({ app: 'Atelanira', v: 3, songs, insts })], { type: 'text/plain' }))) toast(NODL); } catch (e) { if (e?.code !== 'declined') toast(NODL); } };
+const num = Number.isFinite, clean = s => {  // air venu d'un fichier ou d'un lien : on vérifie tout
+  if (!(/^\w{1,40}$/.test(s?.id) && +s.dur > 0 && +s.dur <= 900 && Array.isArray(s.notes) && s.notes.length <= 5000 && s.notes.every(n => n && [n.s, n.d, n.p, n.a].every(num) && n.d > 0 && n.s >= 0 && n.p >= 21 && n.p <= 108))) return null;
+  return { id: s.id, title: String(s.title || 'Sans titre').slice(0, 60), dur: +s.dur, shift: clamp(Math.round(+s.shift || 0), -48, 48), inst: /^\w{1,40}$/.test(s.inst) ? s.inst : 'oca6', shifts: Object.fromEntries(Object.entries(s.shifts || {}).filter(([k, v]) => /^\w{1,40}$/.test(k) && num(v)).map(([k, v]) => [k, clamp(Math.round(v), -48, 48)])), at: +s.at || Date.now(), notes: s.notes.map(n => ({ s: n.s, d: n.d, p: Math.round(n.p), a: n.a, on: !!n.on })) };
+};
+async function take_in(list) {  // une version plus récente déjà présente n'est jamais écrasée : l'air reçu devient une copie
+  const out = list.map(s => { const mine = songs.find(q => q.id === s.id); return mine && mine.at > s.at && JSON.stringify(mine.notes) !== JSON.stringify(s.notes) ? { ...s, id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: s.title.slice(0, 52) + ' (reçu)' } : s; });
+  songs = [...out, ...songs.filter(q => !out.some(s => s.id === q.id))].sort((a, b) => b.at - a.at); await keepSongs(out); lib(); if (db) for (const s of out) await db.doc('songs/' + s.id).set(s).catch(() => {}); return out;
 }
+async function restore(f) {  // fichier d'un air partagé, ou sauvegarde complète d'un autre appareil
+  let d; try { d = JSON.parse(await f.text()); } catch {}
+  const ok = (Array.isArray(d?.songs) ? d.songs : []).map(clean).filter(Boolean);
+  if (d?.app !== 'Atelanira' || !ok.length) { say("Ce fichier ne contient pas d'airs Atelanira."); return; }
+  const more = vet(d.insts || (d.table ? [{ id: 'oca6', type: 'oca', name: 'Ocarina 6 trous', table: d.table }] : []));  // un air partagé n'écrase pas les réglages de cet appareil
+  if (more.length) { insts = [...insts.map(i => !d.one && more.find(m => m.id === i.id) || i), ...more.filter(m => !insts.some(i => i.id === m.id))]; bind(); cfg(); }
+  const got = await take_in(ok);
+  if (idb && d.one && d.sound) try { const b = unpack(d.sound.buf), v = d.sound.vox ? unpack(d.sound.vox) : null; if (b.length) await IDB.put('sons', { id: got[0].id, tag: 'air:' + got[0].id, buf: b, vox: v }); } catch (e) { console.warn(e); }
+  say(got.length > 1 ? got.length + ' airs importés.' : `Air reçu : ${got[0].title}.`); if (d.one) { pull(got[0]); toast(`Air reçu : ${got[0].title}`); }
+}
+
+/* ---------- partage d'un air ---------- */
+// son en µ-law 8 bits, pour un fichier quatre fois plus léger qu'un WAV classique
+const pack = x => { let t = ''; for (let i = 0; i < x.length; i++) { const v = clamp(x[i], -1, 1); t += String.fromCharCode(Math.round((Math.sign(v) * Math.log1p(255 * Math.abs(v)) / Math.log(256) + 1) * 127.5)); } return btoa(t); };
+const unpack = t => { const b = atob(t), o = new Int16Array(b.length); for (let i = 0; i < b.length; i++) { const v = b.charCodeAt(i) / 127.5 - 1; o[i] = Math.sign(v) * (256 ** Math.abs(v) - 1) / 255 * 32767; } return o; };
+const b64 = { to: u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), from: t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) };
+const squeeze = async (u, C) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C('deflate-raw'))).arrayBuffer());
+async function link() {  // l'air tient dans l'adresse : rien n'est envoyé sur un serveur. Seules les notes gardées y sont.
+  const s = snap(); let t = 0; const l = []; for (const n of s.notes.filter(n => n.on).sort((a, b) => a.s - b.s)) { const a = Math.round(n.s * 100); l.push(a - t, Math.max(1, Math.round(n.d * 100)), n.p); t = a; }
+  const u = new TextEncoder().encode(JSON.stringify([1, s.title, Math.round(s.dur * 100), curId, s.shift, l])); const z = self.CompressionStream ? 'z' + b64.to(await squeeze(u, CompressionStream)) : 'j' + b64.to(u);
+  return location.origin + location.pathname + '#air=' + z;
+}
+async function byLink() {
+  const h = location.hash; if (!h.startsWith('#air=')) return; history.replaceState(null, '', location.pathname);
+  try {
+    let u = b64.from(h.slice(6)); if (h.length > 40000) throw 0; if (h[5] === 'z') u = await squeeze(u, DecompressionStream); if (u.length > 200000) throw 0;
+    const [v, title, dur, i, shift, l] = JSON.parse(new TextDecoder().decode(u)); let t = 0, k = 5381; for (const c of h) k = (k * 33 ^ c.charCodeAt(0)) >>> 0; const notes = []; for (let q = 0; q + 2 < l.length; q += 3) { t += l[q]; notes.push({ s: t / 100, d: l[q + 1] / 100, p: l[q + 2], a: .7, on: true }); }
+    const s = v === 1 && clean({ id: 'l' + k.toString(36), title, dur: dur / 100, inst: i, shift, shifts: { [i]: shift }, at: Date.now(), notes }); if (!s) throw 0;
+    const mine = songs.find(q => q.id === s.id), got = mine || (await take_in([s]))[0]; pull(got); toast(mine ? `Tu as déjà cet air : ${got.title}` : `Air reçu : ${got.title}`);
+  } catch (e) { console.warn(e); toast("Ce lien est abîmé ou incomplet. Demande qu'on te l'envoie à nouveau, ou en fichier."); }
+}
+self.addEventListener('hashchange', byLink);
+const named = t => (t.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() || 'Air');
+$('share').onclick = () => { $('smsg').textContent = ''; $('snd').checked = false; $('sndrow').hidden = !buf; $('slink').hidden = !alone; $('shareinfo').textContent = "Le fichier contient les notes avec toutes tes corrections et l'instrument choisi. Sur l'autre appareil, ouvre-le avec « Importer un fichier »." + (alone ? " Le lien ouvre l'air directement, avec les notes gardées seulement." : ''); $('sharebox').showModal(); };
+$('sclose').onclick = () => $('sharebox').close();
+$('sfile').onclick = async () => {
+  try { const s = { ...snap(), id: songId || 's' + Date.now().toString(36) }, d = { app: 'Atelanira', v: 3, one: true, songs: [s], insts: [inst()] }; if ($('snd').checked && buf) d.sound = { buf: pack(buf), vox: vox ? pack(vox) : null };
+    $('smsg').textContent = await give(named(s.title) + ' - air Atelanira.txt', new Blob([JSON.stringify(d)], { type: 'text/plain' })) ? 'Fichier prêt.' : NODL; } catch (e) { console.error(e); $('smsg').textContent = e?.code === 'declined' ? '' : NODL; }
+};
+$('slink').onclick = async () => {
+  const u = await link(); if (u.length > 8000) { $('smsg').textContent = 'Cet air est trop long pour un lien. Envoie plutôt le fichier.'; return; }
+  if (matchMedia('(pointer:coarse)').matches && navigator.share) try { await navigator.share({ title: 'Atelanira', text: $('title').value, url: u }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(u); $('smsg').textContent = "Lien copié : colle-le dans un message."; } catch { $('smsg').textContent = u; }
+};
 (async () => {
+  await opened;
   try { db = await self.claude?.use?.('db') ?? null; if (!db) return;
-    db.collection('songs').onSnapshot(q => { if (q.metadata?.fromCache && !q.docs.length) return; songs = q.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.at - a.at); LS.set('oca.songs', songs); lib(); }, () => {});
+    db.collection('songs').onSnapshot(q => { if (q.metadata?.fromCache && !q.docs.length) return; songs = q.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.at - a.at); keepSongs(songs).catch(() => {}); lib(); }, () => {});
     const c = await db.doc('config/instruments').get(), was = curId; let l = c.exists ? vet(c.data().list) : [];
     if (!l.length) { const o = await db.doc('config/ocarina').get(); if (o.exists) l = vet([{ id: 'oca6', type: 'oca', name: 'Ocarina 6 trous', table: o.data().table }]); if (l.length) l = [...l, ...insts.filter(i => i.id !== 'oca6')]; }
     if (l.length) { insts = l; bind(); if (curId !== was) reshift(S.shifts?.[curId] ?? best()); fdraw(); draw(); }
@@ -1081,7 +1280,7 @@ async function restore(f) {  // fichier « mes airs » d'un autre appareil
 /* ---------- départ ---------- */
 $('iso').checked = LS.get('oca.iso') ?? !matchMedia('(pointer:coarse)').matches; $('iso').onchange = () => LS.set('oca.iso', $('iso').checked);
 $('rec').onclick = () => record();
-$('sys').onclick = () => record(pcSound, $('sys'), 'Capter le son du PC', 'Son du PC'); $('sys').hidden = !(alone && navigator.mediaDevices?.getDisplayMedia); $('go').onclick = analyse; $('file').onchange = e => { const f = e.target.files[0]; if (f && /\.json$/i.test(f.name)) restore(f); else if (f) open(f, f.name.replace(/\.[^.]+$/, '').slice(0, 60)); e.target.value = ''; };
+$('sys').onclick = () => record(pcSound, $('sys'), 'Capter le son du PC', 'Son du PC'); $('sys').hidden = !(alone && navigator.mediaDevices?.getDisplayMedia); $('go').onclick = analyse; $('file').onchange = e => { const f = e.target.files[0]; if (f && /\.(json|txt)$/i.test(f.name)) restore(f); else if (f) open(f, f.name.replace(/\.[^.]+$/, '').slice(0, 60)); e.target.value = ''; };
 $('from').oninput = $('len').oninput = () => { stop(); trimmed(); };
 $('hear').onclick = async () => { if (player) { stop(); return; } const [f, l] = range(), c = audio(), n = c.createBufferSource(), out = c.createGain(); n.buffer = full0.d; n.connect(out).connect(c.destination); n.start(0, f, l); lab($('hear'), 'Arrêter'); const me = player = { nodes: [n], out, done: () => lab($('hear'), "Écouter l'extrait") }; n.onended = () => { if (player === me) stop(); }; };
 const wro = new ResizeObserver(trimmed); wro.observe($('wave'));
@@ -1133,12 +1332,12 @@ let ask = null; self.addEventListener('beforeinstallprompt', e => { e.preventDef
 $('install').onclick = async () => { ask?.prompt(); await ask?.userChoice; ask = null; $('install').hidden = true; };
 async function shared() {  // son reçu par « Partager vers Atelanira » (Android)
   if (!/[?&]partage/.test(location.search)) return; history.replaceState(null, '', './');
-  const c = await caches.open('atelanira-partage'), r = await c.match('son'); if (!r) return; await c.delete('son'); go('capter'); open(await r.blob(), decodeURIComponent(r.headers.get('X-Nom') || 'Air partagé').replace(/\.[^.]+$/, '').slice(0, 60));
+  const c = await caches.open('atelanira-partage'), r = await c.match('son'); if (!r) return; await c.delete('son'); const nom = decodeURIComponent(r.headers.get('X-Nom') || 'Air partagé'); if (/\.(json|txt)$/i.test(nom)) { await restore(await r.blob()); return; } go('capter'); open(await r.blob(), nom.replace(/\.[^.]+$/, '').slice(0, 60));
 }
 
-const boot = d => { const o = d?.S ? d : LS.get('oca.cur'); S = o?.S?.notes ? o.S : sample(); insts = vet(o?.insts); if (!insts.length) insts = starters(vet([{ id: 'oca6', type: 'oca', table: o?.table }])[0]?.table); curId = o?.curId ?? 'oca6'; bind(); songId = o?.songId ?? null; if (S.demo && !o) S.shift = best(); $('title').value = S.title; cur = 0; fdraw(); draw(); center(); lib(); };
-const hot = self.claude?.hot; hot?.snapshot?.(() => ({ S, insts, curId, songId }));
-arrange(); boot(); go('capter'); if (alone) shared().catch(console.error); hot?.ready?.(d => d?.S && boot(d));
+const boot = o => { live = false; S = o?.S?.notes ? o.S : sample(); insts = vet(o?.insts); if (!insts.length) insts = starters(vet([{ id: 'oca6', type: 'oca', table: o?.table }])[0]?.table); curId = o?.curId ?? 'oca6'; bind(); songId = o?.songId ?? null; if (S.demo && !o) S.shift = best(); $('title').value = S.title; cur = 0; fdraw(); draw(); center(); lib(); live = true; findSound().catch(console.error); };
+const hot = self.claude?.hot; hot?.snapshot?.(() => S ? state() : null);
+arrange(); go('capter'); wakeUp().then(o => { boot(o); opening(); if (alone) { byLink(); shared().catch(console.error); } hot?.ready?.(d => d?.S && boot(d)); });
 }
 </script>
 </body>

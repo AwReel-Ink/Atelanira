@@ -29,25 +29,33 @@ Après une première ouverture, l'application marche sans connexion.
 L'isolateur de chant (25 Mo) est gardé après sa première utilisation.
 
 
-RETROUVER TES AIRS
+RETROUVER ET PARTAGER TES AIRS
 
-Les airs sont gardés sur chaque appareil, dans le navigateur. Pour les
-transférer : « Sauvegarder mes airs » sur l'un, puis « Importer un fichier »
-sur l'autre. Fais la même chose de temps en temps pour avoir une copie :
-effacer les données du navigateur efface aussi les airs.
+Les airs sont gardés sur chaque appareil dans IndexedDB, la base de données
+du navigateur, avec leurs corrections et le son de l'extrait.
+
+Un seul air        « Partager », puis « Envoyer le fichier » (toutes les
+                   corrections, et le son si tu coches la case) ou
+                   « Envoyer un lien » (notes gardées seulement).
+Tous les airs      « Sauvegarder mes airs » crée un fichier à réimporter avec
+                   « Importer un fichier ». Le son n'y est pas.
+
+Sur Android, un fichier d'air reçu peut être partagé vers Atelanira.
+Fais une sauvegarde de temps en temps : effacer les données du navigateur
+efface aussi les airs.
 
 
 LES INSTRUMENTS
 
-Onglet « Instruments » : ocarina 6 trous (doigtés de ta notice), ocarina
-4 trous (à comparer avec sa notice), ukulélé avec accordeur. Ils sont inclus
-dans le fichier créé par « Sauvegarder mes airs ».
+Ocarinas 4, 6, 10 et 12 trous, flûte à bec baroque ou allemande, flûte de
+pan, ukulélé avec accordeur, piano ou synthé. Les doigtés d'ocarina et de
+flûte à bec se corrigent dans « Instruments » : compare-les à la notice.
 
 
 METTRE À JOUR UNE VERSION DÉJÀ EN LIGNE
 
-Remplace index.html et manifest.json : c'est tout ce qui a changé dans la
-version avec instruments. Tes airs restent sur tes appareils.
+Remplace index.html, manifest.json et sw.js. Tes airs restent sur tes
+appareils et passent tout seuls dans la nouvelle base.
 
 
 MODIFIER L'APPLICATION

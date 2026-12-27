@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Atelanira, l'atelier ocarina",
   "short_name": "Atelanira",
-  "description": "Capte un air, corrige ses notes et joue-le à l'ocarina 6 trous.",
+  "description": "Capte un air, corrige ses notes et joue-le à l'ocarina ou au ukulélé.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

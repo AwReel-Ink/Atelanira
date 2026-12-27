@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atelanira</title>
-<meta name="claude:search" content="Atelanira, l'atelier ocarina : on enregistre ou on importe un air, l'application isole le chant, en détecte les notes, on les corrige sur une grille façon piano roll, puis elle donne un guide de doigtés pour ocarina 6 trous, téléchargeable en PDF. Interface d'atelier plein écran sur ordinateur, onglets sur smartphone. Rose et bordeaux, notes jaunes.">
-<meta name="description" content="Capte un air, corrige ses notes et joue-le à l'ocarina 6 trous.">
+<meta name="claude:search" content="Atelanira, l'atelier ocarina : on enregistre ou on importe un air, l'application isole le chant, en détecte les notes, on les corrige sur une grille façon piano roll, puis elle montre où poser les doigts à l'ocarina ou au ukulélé, avec un guide téléchargeable en PDF et un accordeur. Interface d'atelier plein écran sur ordinateur, onglets sur smartphone. Rose et bordeaux, notes jaunes.">
+<meta name="description" content="Capte un air, corrige ses notes et joue-le à l'ocarina ou au ukulélé.">
 <meta name="author" content="LEROY Aurélien">
 <meta name="theme-color" content="#5b1137">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelanira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -70,6 +70,9 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
 .f{background:light-dark(#fff,#ffdbe1);color:#35091f;border-radius:18px;padding:12px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
 .f button{background:light-dark(#ffdbe1,#ffb8c6);color:#35091f}.f .h{display:grid;grid-template-columns:44px 44px;gap:4px 8px}.f .h button{padding:0;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px #35091f}.f .h button.x{background:#35091f}.f .h button.th{border-radius:14px}
 #playbar{flex-wrap:nowrap}#pitch{justify-content:space-between}#tval{min-width:118px;text-align:center}
+#ocaset,#ukeset{display:grid;gap:14px;justify-items:start}#ocaset>#table,#needle{width:100%}#insts button[aria-pressed=true]{background:var(--sun);color:var(--sunink)}#pickrow select{flex:1}
+#strs button{color:#1c0410;min-width:64px;min-height:52px}#strs button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#needle{height:26px;border-radius:13px;background:linear-gradient(90deg,var(--card) 44%,#3ddc97 44% 56%,var(--card) 56%);position:relative;max-width:420px}#needle i{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;border-radius:3px;background:var(--ink);left:50%}#tunemsg{font-weight:600;min-height:24px}
 #keysinfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}#keysinfo dt{font-weight:600}#keysinfo dd{margin:0}#keysinfo summary{cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -119,7 +122,7 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
   <header id="top">
     <div class="brand"><svg viewBox="36 6 228 312" aria-hidden="true"><path d="M150 12C196 34 258 74 258 138C258 192 200 206 188 262L182 300Q150 312 118 300L112 262C100 206 42 192 42 138C42 74 104 34 150 12Z" fill="#ffd60a" stroke="#35091f" stroke-width="10"/><g fill="#35091f"><circle cx="106" cy="96" r="21"/><circle cx="186" cy="96" r="16"/><circle cx="98" cy="164" r="28"/><circle cx="196" cy="164" r="21"/></g></svg><h1>Atelanira</h1></div>
     <button id="install" class="main" hidden>Installer</button>
-    <button id="fopen" class="p">Doigtés</button>
+    <button id="fopen" class="p">Instruments</button>
   </header>
 
   <section id="capter" class="view" aria-label="Capter un air">
@@ -168,29 +171,46 @@ input[type=range]{width:100%;height:36px;accent-color:#c2185b}.msg{padding:10px 
     <div id="live"><div id="liveoca"></div><div><p id="livename"></p><p class="small" id="livehow"></p></div><div class="bar"><button data-step="-1" data-i="prev" aria-label="Note précédente"></button><button class="main" id="gplay2" data-i="play" aria-label="Jouer le guide"></button><button data-step="1" data-i="next" aria-label="Note suivante"></button></div></div>
   </section>
 
-  <section id="jouer" class="view" aria-label="Jouer sur l'ocarina">
+  <section id="jouer" class="view" aria-label="Jouer l'air">
+    <div class="row" id="pickrow"><label for="pick">Instrument</label><select id="pick"></select></div>
     <div id="now"><div id="big"></div><p id="nowname"></p><p id="nowhow"></p></div>
     <div id="strip2"></div>
     <div class="row" id="playbar"><button class="rnd" data-step="-1" data-i="prev" aria-label="Note précédente"></button><button class="main" id="gplay" data-i="play"><span>Jouer le guide</span></button><button class="rnd" data-step="1" data-i="next" aria-label="Note suivante"></button></div>
     <div class="row m" style="justify-content:center"><div class="seg" data-seg="rate" role="group" aria-label="Vitesse"><button data-v="0.5">½</button><button data-v="0.75">¾</button><button data-v="1">1×</button></div><button id="fix">Corriger cette note</button></div>
-    <div class="row" id="pitch"><span class="bar"><button id="tdown" aria-label="Un demi-ton plus grave">−</button><b id="tval"></b><button id="tup" aria-label="Un demi-ton plus aigu">+</button></span><button id="tbest">Adapter à mon ocarina</button></div>
+    <div class="row" id="pitch"><span class="bar"><button id="tdown" aria-label="Un demi-ton plus grave">−</button><b id="tval"></b><button id="tup" aria-label="Un demi-ton plus aigu">+</button></span><button id="tbest">Adapter à l'instrument</button></div>
     <p class="msg small" id="fit"></p>
     <details id="keysinfo" class="p"><summary>Raccourcis clavier</summary><dl><dt>Espace</dt><dd>lire ou arrêter</dd><dt>G</dt><dd>jouer avec le guide</dd><dt>← →</dt><dd>note précédente, suivante</dd><dt>↑ ↓</dt><dd>changer la hauteur</dd><dt>Maj + ← →</dt><dd>décaler la note</dd><dt>C</dt><dd>couper ou remettre</dd><dt>Suppr</dt><dd>supprimer la note</dd><dt>A</dt><dd>ajouter une note</dd><dt>M</dt><dd>sélection magique, puis 1 2 3</dd><dt>Ctrl + Z, Y</dt><dd>annuler, rétablir</dd><dt>+ −</dt><dd>zoomer (ou Ctrl + molette)</dd></dl></details>
   </section>
 
-  <section id="doigtes" class="view" aria-label="Doigtés de mon ocarina">
-    <div class="row"><h2>Doigtés de mon ocarina</h2><button id="fclose" class="p" style="margin-left:auto">Fermer</button></div>
-    <p>Tableau repris de la notice de ton ocarina 6 trous : la gamme de Do, plus le Fa♯ et le Si♭.</p>
-    <p class="small">Touche les trous pour les boucher ou les ouvrir : quatre doigts sur le dessus, deux pouces dessous. Pour vérifier un doigté, appuie sur « Écouter ma note » et souffle : l'application trouve sa hauteur.</p>
-    <div class="row"><label for="base">Note tous trous bouchés</label><select id="base"></select></div>
-    <div id="table"></div>
-    <div class="row"><button id="fadd">Ajouter un doigté</button><button id="freset">Remettre le tableau de départ</button></div>
+  <section id="doigtes" class="view" aria-label="Mes instruments">
+    <div class="row"><h2>Mes instruments</h2><button id="fclose" class="p" style="margin-left:auto">Fermer</button></div>
+    <div class="row" id="insts" role="group" aria-label="Choisir un instrument"></div>
+    <div class="row"><label for="newinst">Ajouter</label><select id="newinst"><option value="">Choisir un modèle…</option><option value="oca6">Ocarina 6 trous</option><option value="oca4">Ocarina 4 trous</option><option value="uke">Ukulélé</option></select></div>
+    <div class="row" id="naming"><label for="iname">Nom</label><input type="text" id="iname" maxlength="40"><button id="idel">Retirer cet instrument</button></div>
+    <div id="ocaset">
+      <p id="ocamsg"></p>
+      <p class="small">Touche les trous pour les boucher ou les ouvrir. Pour vérifier un doigté, appuie sur « Écouter ma note » et souffle : l'application trouve sa hauteur.</p>
+      <div class="row"><label for="base">Note tous trous bouchés</label><select id="base"></select></div>
+      <div id="table"></div>
+      <div class="row"><button id="fadd">Ajouter un doigté</button><button id="freset">Remettre le tableau de départ</button></div>
+    </div>
+    <div id="ukeset">
+      <div class="row"><label for="utune">Accordage</label><select id="utune"><option value="std">Standard : Sol Do Mi La</option><option value="low">Standard avec Sol grave</option><option value="bar">Baryton : Ré Sol Si Mi</option></select></div>
+      <div class="row"><label for="ufret">Cases utilisées</label><select id="ufret"><option value="5">5, pour débuter</option><option value="7">7</option><option value="12">12</option></select></div>
+      <label class="check"><input type="checkbox" id="uleft"><span>Dessin pour gaucher</span></label>
+      <h2>Accorder</h2>
+      <p class="small">Touche une corde pour entendre sa note, ou lance le micro et pince-la.</p>
+      <div class="row" id="strs"></div>
+      <div id="needle" aria-hidden="true"><i></i></div>
+      <p id="tunemsg" role="status"></p>
+      <div class="row"><button class="main" id="tune" data-i="mic"><span>Accorder au micro</span></button></div>
+    </div>
     <p class="small">Atelanira utilise le modèle Basic Pitch de Spotify et TensorFlow.js (licence Apache 2.0), un modèle UVR-MDX-NET de l'équipe Ultimate Vocal Remover, ONNX Runtime de Microsoft et jsPDF (licence MIT), et la police Lexend (licence OFL). Tout tourne sur ton appareil.</p>
   </section>
 
   <div id="strip" class="p"></div>
   <footer id="foot">© 2026 LEROY Aurélien. Tous droits réservés.</footer>
-  <nav id="tabs" aria-label="Étapes"><button data-go="capter" data-i="mic"><span>Capter</span></button><button data-go="corriger" data-i="edit"><span>Corriger</span></button><button data-go="jouer" data-i="oca"><span>Jouer</span></button><button data-go="doigtes" data-i="holes"><span>Doigtés</span></button></nav>
+  <nav id="tabs" aria-label="Étapes"><button data-go="capter" data-i="mic"><span>Capter</span></button><button data-go="corriger" data-i="edit"><span>Corriger</span></button><button data-go="jouer" data-i="oca"><span>Jouer</span></button><button data-go="doigtes" data-i="holes"><span>Instruments</span></button></nav>
 </div>
 <p id="toast" role="status" hidden></p>
 <div id="pool" hidden>
@@ -349,7 +369,7 @@ self.Detect = (() => {
   function pitch(buf, sr) {
     let e = 0; for (const v of buf) e += v * v;
     if (Math.sqrt(e / buf.length) < .008) return null;
-    const lo = Math.floor(sr / 2600), hi = Math.ceil(sr / 180), N = buf.length - hi - 1, c = new Float32Array(hi + 2);
+    const lo = Math.floor(sr / 2600), hi = Math.ceil(sr / 130), N = buf.length - hi - 1, c = new Float32Array(hi + 2);
     let top = 0;
     for (let l = lo - 1; l <= hi; l++) {
       let a = 0, b = 0, d = 0;
@@ -452,7 +472,22 @@ self.GuidePDF = (() => {
     doc.close(); doc.fillStroke();
     if (!holes) return;
     doc.setDrawColor(...INK); doc.setLineWidth(.4);
-    HOLES.forEach(([a, b, r], i) => { doc.setFillColor(...(holes[i] === '1' ? INK : [255, 255, 255])); doc.circle(...P(a, b), r * k * 1.08, 'FD'); });
+    HOLES.slice(0, holes.length).forEach(([a, b, r], i) => { doc.setFillColor(...(holes[i] === '1' ? INK : [255, 255, 255])); doc.circle(...P(a, b), r * k * 1.08, 'FD'); });
+  }
+
+  // Manche de ukulélé vu de face, sillet en haut. n : { h: { s, f }, uke: { names, colors, left } }
+  function uke(doc, x, y, h, n, u) {
+    const k = h / 250, X = i => x + ((u.left ? 3 - i : i) * 40 - 60) * k, Y = f => y + (44 + f * 38) * k, p = n.h, from = p && p.f > 5 ? p.f - 3 : 0;
+    doc.setDrawColor(...(p ? INK : RED)); doc.setLineWidth(.25);
+    for (let f = 1; f <= 5; f++) doc.line(X(0), Y(f), X(3), Y(f));
+    doc.setLineWidth(from ? .25 : 1); doc.line(X(0), Y(0), X(3), Y(0));
+    for (let i = 0; i < 4; i++) { doc.setLineWidth(.3); doc.setDrawColor(...(p ? INK : RED)); doc.line(X(i), Y(0), X(i), Y(5)); }
+    if (!p) return;
+    const c = u.colors[p.s], cy = p.f ? Y(p.f - from - .5) : y + 23 * k, rad = 22 * k;
+    doc.setDrawColor(c); doc.setLineWidth(.9); doc.line(X(p.s), Y(0), X(p.s), Y(5));
+    doc.setFillColor(c); doc.setDrawColor(...INK); doc.setLineWidth(.35); doc.circle(X(p.s), cy, rad, 'FD');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(h * .4); doc.setTextColor(...INK); doc.text(String(p.f), X(p.s), cy + h * .05, { align: 'center' });
+    if (from) { doc.setFontSize(7); doc.text(String(from + 1), Math.min(X(0), X(3)) - 1.6, Y(.5) + 1, { align: 'right' }); }
   }
 
   // Les polices de base du PDF ne connaissent que l'alphabet latin : un autre titre est posé en image.
@@ -467,13 +502,13 @@ self.GuidePDF = (() => {
   }
 
   // notes : [{ s, d, name, h }] ; h vaut null si l'ocarina n'a pas la note
-  function make(jsPDF, { title, notes, size = 'big' }) {
+  function make(jsPDF, { title, notes, size = 'big', uke: u = null }) {
     const doc = new jsPDF({ unit: 'mm', format: 'a4' }), z = SIZES[size], M = 14, W = 210 - 2 * M, END = 280, cw = W / z.cols;
     doc.setProperties({ title });
     let y = heading(doc, title, M, 14, W) + 8;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...INK);
-    const key = ["Ocarina 6 trous, embout vers le bas. Les deux trous du bas sont ceux des pouces, sous l'ocarina.", 'Noir : trou bouché. Blanc : trou ouvert. Plus la barre sous la note est longue, plus la note dure.'];
-    if (notes.some(n => !n.h)) key.push("En rouge : note que l'ocarina ne peut pas jouer.");
+    const thumbs = notes.some(n => n.h?.length === 6), key = u ? [`Ukulélé, manche vu de face, sillet en haut. Cordes de gauche à droite : ${(u.left ? [...u.names].reverse() : u.names).join(', ')}.`, 'Le rond montre la corde et la case à appuyer. 0 : corde à vide. Plus la barre est longue, plus la note dure.'] : ["Ocarina vu du dessus, embout vers le bas." + (thumbs ? " Les deux trous du bas sont ceux des pouces, sous l'ocarina." : ''), 'Noir : trou bouché. Blanc : trou ouvert. Plus la barre sous la note est longue, plus la note dure.'];
+    if (notes.some(n => !n.h)) key.push("En rouge : note que cet instrument ne peut pas jouer.");
     doc.text(key, M, y); y += key.length * 5 + 2;
     const long = Math.max(.15, notes.map(n => n.d).sort((a, b) => a - b)[Math.floor(notes.length * .8)] || 1);
     let col = 0, prev = null;
@@ -486,7 +521,7 @@ self.GuidePDF = (() => {
       prev = n.s + n.d;
       const cx = M + (col + .5) * cw, bw = z.oca * .8, by = y + z.oca + z.name * .36 + 4;
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120, 90, 105); doc.text(String(i + 1), cx - cw / 2 + 1, y + 3);
-      oca(doc, cx, y, z.oca, n.h);
+      if (u) uke(doc, cx, y, z.oca, n, u); else oca(doc, cx, y, z.oca, n.h);
       doc.setFont('helvetica', 'bold'); doc.setFontSize(z.name); doc.setTextColor(...(n.h ? INK : RED)); doc.text(ascii(n.name), cx, by, { align: 'center' });
       doc.setFillColor(...(n.h ? PLUM : RED)); doc.roundedRect(cx - bw / 2, by + 2, bw * Math.min(1, Math.max(.14, n.d / long)), 1.6, .8, .8, 'F');
       col++;
@@ -510,6 +545,20 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), sec = t => t.toFixed(1).
 const START = [[0,'111111'],[2,'101111'],[4,'111011'],[5,'101011'],[6,'011111'],[7,'001111'],[9,'001011'],[10,'000111'],[11,'010011'],[12,'000011'],[14,'000010'],[16,'000000']];
 const startTable = (base = 72) => START.map(([o, h]) => ({ h, p: base + o }));
 
+/* ---------- instruments ----------
+   Pour en ajouter un : un type, des réglages, puis fingers() (notes possibles), pic() (dessin) et how() (consigne). */
+const COLORS = ['#5cb0ff', '#ffd60a', '#ff7d9c', '#3ddc97'], TUNES = { std: [67, 60, 64, 69], low: [55, 60, 64, 69], bar: [50, 55, 59, 64] };
+const model = { oca6: () => ({ type: 'oca', name: 'Ocarina 6 trous', table: startTable() }), oca4: () => ({ type: 'oca', name: 'Ocarina 4 trous', table: startTable().slice(0, 10).map(f => ({ h: f.h.slice(0, 4), p: f.p })) }), uke: () => ({ type: 'uke', name: 'Ukulélé', tune: 'std', frets: 7, left: false }) };
+const starters = t => [{ id: 'oca6', ...model.oca6(), ...(t?.length ? { table: t } : {}) }, { id: 'uke', ...model.uke() }];
+let insts = starters(), curId = 'oca6';
+const inst = () => insts.find(i => i.id === curId) || insts[0], isUke = () => inst().type === 'uke', opens = () => TUNES[inst().tune];
+function vet(list) {  // instruments lus dans une sauvegarde : on ne garde que ce qui est bien formé
+  return (Array.isArray(list) ? list : []).filter(i => /^\w{1,40}$/.test(i?.id) && (i.type === 'uke' || i.type === 'oca' && Array.isArray(i.table) && i.table.length && i.table.every(f => /^([01]{4}|[01]{6})$/.test(f?.h) && Number.isFinite(f.p)))).map(i => {
+    const b = { id: i.id, type: i.type, name: String(i.name || 'Instrument').slice(0, 40) };
+    return i.type === 'uke' ? { ...b, tune: TUNES[i.tune] ? i.tune : 'std', frets: [5, 7, 12].includes(i.frets) ? i.frets : 7, left: !!i.left } : { ...b, table: i.table.map(f => ({ h: f.h, p: Math.round(f.p) })) };
+  });
+}
+
 /* Air d'exemple : Au clair de la lune (domaine public), avec quelques notes parasites coupées */
 function sample() {
   const L = [[67,1],[67,1],[67,1],[69,1],[71,2],[69,2],[67,1],[71,1],[69,1],[69,1],[67,3]], q = .5;
@@ -532,23 +581,27 @@ let psize = 'big', src = 'notes', rate = 1, sens = 'mid', db = null, songId = nu
 
 /* ---------- mémoire ---------- */
 const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const persist = () => LS.set('oca.cur', { S, table, songId });
+const persist = () => LS.set('oca.cur', { S, insts, curId, songId });
 const mark = () => { undo.push(JSON.stringify([S.notes, S.shift, magic])); if (undo.length > 80) undo.shift(); redo = []; };
 const swap = (a, b) => { if (!a.length) return; b.push(JSON.stringify([S.notes, S.shift, magic])); [S.notes, S.shift, magic] = JSON.parse(a.pop()); sel = null; draw(); if (magicOn) reveal(); };
 
 /* ---------- son ---------- */
 let ac, player = null;
 const audio = () => { ac ??= new (self.AudioContext || self.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); return ac; };
-function tone(out, p, t, d, vol = .3) {
+function tone(out, p, t, d, vol = .3, pluck = false) {
   const c = ac, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain(), f = 440 * 2 ** ((p - 69) / 12);
   o.frequency.value = f; o2.frequency.value = 2 * f; g2.gain.value = p < 60 ? .35 : .1;
   o.connect(g); o2.connect(g2).connect(g); g.connect(out);
+  if (pluck) {  // corde pincée : attaque nette puis extinction
+    o.type = 'triangle'; const e = Math.max(d, .25) + .35; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 1.3, t + .006); g.gain.exponentialRampToValueAtTime(.001, t + e);
+    for (const x of [o, o2]) { x.start(t); x.stop(t + e + .02); } return [o, o2];
+  }
   const e = Math.max(d, .08);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .025); g.gain.setValueAtTime(vol, t + e - .03); g.gain.linearRampToValueAtTime(0, t + e);
   for (const x of [o, o2]) { x.start(t); x.stop(t + e + .02); }
   return [o, o2];
 }
-const beep = p => { const c = audio(); tone(c.destination, p, c.currentTime + .02, .35); };
+const beep = (p, pluck) => { const c = audio(); tone(c.destination, p, c.currentTime + .02, .35, .3, pluck); };
 let cache = {}, vox = null, magicOn = false, magic = null, sug = [];
 function origAt(r, v) {
   const key = r + (v ? 'v' : ''); if (cache[key]) return cache[key];
@@ -556,11 +609,11 @@ function origAt(r, v) {
 }
 let lock = null; const wake = async on => { try { if (on) lock ??= await navigator.wakeLock?.request('screen'); else { lock?.release(); lock = null; } } catch {} };  // l'écran reste allumé pendant le jeu
 function stop() { if (!player) return; cancelAnimationFrame(player.raf); player.nodes.forEach(n => { try { n.stop(); } catch {} }); player.out.disconnect(); player.done?.(); player = null; lab($('play'), 'Lire', 'play'); lab($('gplay'), 'Jouer le guide', 'play'); lab($('gplay2'), 'Jouer le guide', 'play'); wake(false); document.querySelector('#grid .n.play')?.classList.remove('play'); }
-function start({ from, notes, orig, r, end, tick, done }) {
+function start({ from, notes, orig, r, end, tick, done, pluck }) {
   stop();
   const c = audio(), out = c.createGain(), t0 = c.currentTime + .1, nodes = []; out.connect(c.destination);
   if (orig) { const n = c.createBufferSource(), g = c.createGain(); n.buffer = origAt(r, orig === 'vox'); g.gain.value = notes.length ? .5 : 1; n.connect(g).connect(out); n.start(t0, from / r); nodes.push(n); }
-  for (const x of notes) { const e = x.s + x.d; if (e <= from + .03) continue; const s = Math.max(x.s, from); nodes.push(...tone(out, x.p, t0 + (s - from) / r, (e - s) / r)); }
+  for (const x of notes) { const e = x.s + x.d; if (e <= from + .03) continue; const s = Math.max(x.s, from); nodes.push(...tone(out, x.p, t0 + (s - from) / r, (e - s) / r, .3, pluck)); }
   const me = player = { nodes, out, done };
   const step = () => { if (player !== me) return; const t = from + Math.max(0, c.currentTime - t0) * r; if (t >= end) { stop(); return; } tick(t); me.raf = requestAnimationFrame(step); };
   step();
@@ -648,7 +701,7 @@ async function analyse() {
     raw = r; const n = cook();
     if (!n.length) { say("Aucune note trouvée. Essaie un passage où l'air ressort mieux, ou fredonne-le."); return; }
     buf = x; vox = v; magicOn = false; magic = null; cache = {}; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = null; src = 'both';
-    S = { title: full0.name, dur: l, notes: n, shift: 0 }; S.shift = best(); $('title').value = S.title; say(note); if (note) toast(note); go('corriger'); draw(); center();
+    S = { title: full0.name, dur: l, notes: n, shift: 0, shifts: {} }; S.shift = best(); $('title').value = S.title; say(note); if (note) toast(note); go('corriger'); draw(); center();
   } catch (e) { console.error(e); say("La détection a échoué. Vérifie ta connexion (le détecteur se télécharge la première fois), puis réessaie avec un extrait plus court."); }
   finally { $('go').disabled = false; }
 }
@@ -664,12 +717,23 @@ function line() {  // une seule note à la fois
   }
   return { out, lost };
 }
-const fingers = () => new Map(table.map(f => [f.p, f.h]));
+function fingers() {  // hauteur -> doigté ; au ukulélé, toutes les positions possibles
+  if (!isUke()) return new Map(table.map(f => [f.p, f.h]));
+  const F = new Map(); opens().forEach((o, s) => { for (let f = 0; f <= inst().frets; f++) { const l = F.get(o + f) || []; l.push({ s, f }); F.set(o + f, l); } }); return F;
+}
+function route(G) {  // ukulélé : la position de chaque note, en bougeant la main le moins possible
+  let prev = [];
+  const cost = c => c.f * .12 + (c.f > 4 ? .5 : 0), steps = G.map(n => n.h);
+  const cells = steps.map((l, i) => { if (!l) return null; const near = i && G[i].s - G[i - 1].s < 1.2 ? 1 : .4;
+    const row = l.map(c => { let b = { v: 0, hand: 0 }; if (prev.length) { b = null; for (const q of prev) { const v = q.v + near * ((c.f && q.hand ? Math.abs(c.f - q.hand) * .15 : 0) + Math.abs(c.s - q.c.s) * .1); if (!b || v < b.v) b = { v, hand: q.hand, from: q }; } } return { c, v: b.v + cost(c), hand: c.f || b.hand, from: b.from }; });
+    return prev = row; });
+  let at = null; for (let i = G.length - 1; i >= 0; i--) { if (!cells[i]) continue; at = at || cells[i].reduce((a, b) => b.v < a.v ? b : a); G[i].h = at.c; at = at.from; }
+}
 function place(p, F) { if (F.has(p)) return { p, h: F.get(p) }; for (const o of [12, -12, 24, -24]) if (F.has(p + o)) return { p: p + o, h: F.get(p + o), oct: true }; return { p, h: null }; }
 function best() {
   const { out } = line(), F = fingers(); if (!out.length) return 0;
   let bs = -1e9, b = 0;
-  for (let s = -40; s <= 40; s++) { let v = 0; for (const n of out) { const q = place(n.p + s, F); v += q.h == null ? 0 : q.oct ? .3 : 1; } v = v / out.length - Math.abs(s) * .0006; if (v > bs) { bs = v; b = s; } }
+  for (let s = -40; s <= 40; s++) { let v = 0; for (const n of out) { const q = place(n.p + s, F); v += q.h == null ? 0 : (q.oct ? .3 : 1) - (Array.isArray(q.h) ? Math.min(...q.h.map(c => c.f)) * .012 : 0); } v = v / out.length - Math.abs(s) * .0006; if (v > bs) { bs = v; b = s; } }
   return b;
 }
 
@@ -840,29 +904,44 @@ $('play').onclick = () => {
 /* ---------- guide ---------- */
 const BODY = 'M150 12C196 34 258 74 258 138C258 192 200 206 188 262L182 300Q150 312 118 300L112 262C100 206 42 192 42 138C42 74 104 34 150 12Z';
 const HOLES = [[106,96,20],[186,96,15],[98,164,27],[196,164,20],[58,272,18],[242,272,18]];
-const mini = h => `<svg viewBox="30 4 240 312" aria-hidden="true"><path d="${BODY}" fill="none" stroke="currentColor" stroke-width="7"/>${HOLES.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r + 2}" stroke="currentColor" stroke-width="8" fill="${h[i] === '1' ? 'currentColor' : '#fff'}"/>`).join('')}</svg>`;
+const mini = h => `<svg viewBox="30 4 240 312" aria-hidden="true"><path d="${BODY}" fill="none" stroke="currentColor" stroke-width="7"/>${HOLES.slice(0, h.length).map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r + 2}" stroke="currentColor" stroke-width="8" fill="${h[i] === '1' ? 'currentColor' : '#fff'}"/>`).join('')}</svg>`;
 function big(h, plain) {
-  return `<svg viewBox="${plain ? '20 2 260 316' : '-60 0 420 326'}" role="img" aria-label="Position des doigts"><path d="${BODY}" fill="#8f1f54"/><path d="M258 138C258 192 200 206 188 262L182 300Q150 312 118 300L112 262C122 236 214 214 258 138Z" fill="#6d1541"/><path d="M62 118Q74 78 118 52" stroke="#ff9db2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>${HOLES.map(([x, y, r], i) => { const z = h && h[i] === '1'; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${z ? '#1c0410' : '#fff'}" stroke="${i > 3 ? 'currentColor' : z ? '#ff9db2' : '#1c0410'}" stroke-width="4"/>`; }).join('')}<g fill="currentColor" font-size="16" font-weight="600"${plain ? ' display="none"' : ''}><text x="32" y="268" text-anchor="end">Pouce</text><text x="32" y="286" text-anchor="end">gauche</text><text x="268" y="268">Pouce</text><text x="268" y="286">droit</text></g></svg>`;
+  return `<svg viewBox="${plain ? '20 2 260 316' : '-60 0 420 326'}" role="img" aria-label="Position des doigts"><path d="${BODY}" fill="#8f1f54"/><path d="M258 138C258 192 200 206 188 262L182 300Q150 312 118 300L112 262C122 236 214 214 258 138Z" fill="#6d1541"/><path d="M62 118Q74 78 118 52" stroke="#ff9db2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>${HOLES.slice(0, h?.length ?? table[0]?.h.length).map(([x, y, r], i) => { const z = h && h[i] === '1'; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${z ? '#1c0410' : '#fff'}" stroke="${i > 3 ? 'currentColor' : z ? '#ff9db2' : '#1c0410'}" stroke-width="4"/>`; }).join('')}<g fill="currentColor" font-size="16" font-weight="600"${plain || (h ?? table[0]?.h ?? '').length < 6 ? ' display="none"' : ''}><text x="32" y="268" text-anchor="end">Pouce</text><text x="32" y="286" text-anchor="end">gauche</text><text x="268" y="268">Pouce</text><text x="268" y="286">droit</text></g></svg>`;
+}
+function neck(h, small) {  // manche de ukulélé vu de face, sillet en haut
+  const l = inst().left, X = i => 40 + (l ? 3 - i : i) * 40, Y = f => 44 + f * 38, from = h && h.f > 5 ? h.f - 3 : 0, wire = small ? 'currentColor' : '#ffe9c9', o = opens(); let g = '';
+  if (!small) g += `<rect x="24" y="${Y(0)}" width="152" height="196" rx="4" fill="#7a3f22"/>`;
+  for (let f = 1; f <= 5; f++) { g += `<path d="M${small ? 40 : 24} ${Y(f)}H${small ? 160 : 176}" stroke="${small ? 'currentColor' : '#d9b98a'}" stroke-width="3"/>`; if (!small && [5, 7, 10, 12].includes(from + f)) g += `<circle cx="100" cy="${Y(f - .5)}" r="6" fill="#ffe9c9" opacity=".55"/>`; }
+  if (!from) g += `<path d="M${small ? 38 : 24} ${Y(0)}H${small ? 162 : 176}" stroke="${small ? 'currentColor' : '#fff6e6'}" stroke-width="8"/>`; else g += `<text x="${small ? 26 : 16}" y="${Y(.5) + 8}" text-anchor="end" font-size="${small ? 26 : 18}" font-weight="700" fill="currentColor">${from + 1}</text>`;
+  for (let i = 0; i < 4; i++) { const on = h?.s === i; g += `<path d="M${X(i)} ${Y(0)}V${Y(5)}" stroke="${on ? COLORS[i] : wire}" stroke-width="${on ? 8 : 3}"/>`; if (!small) g += `<text x="${X(i)}" y="${Y(5) + 26}" text-anchor="middle" font-size="18" font-weight="${on ? 800 : 400}" fill="currentColor">${nm(o[i])}</text>`; }
+  if (h) { const y = h.f ? Y(h.f - from - .5) : 21; g += `<circle cx="${X(h.s)}" cy="${y}" r="${small ? 27 : 18}" fill="${COLORS[h.s]}" stroke="#1c0410" stroke-width="3"/><text x="${X(h.s)}" y="${y + (small ? 13 : 8)}" text-anchor="middle" font-size="${small ? 37 : 23}" font-weight="800" fill="#1c0410">${h.f}</text>`; }
+  return `<svg viewBox="${small ? '0 -10 200 248' : '-24 0 248 266'}" ${small ? 'aria-hidden="true"' : 'role="img" aria-label="Position sur le manche"'}>${g}</svg>`;
+}
+const FING = ['', 'index', 'majeur', 'annulaire', 'auriculaire'];
+const pic = (h, plain) => isUke() ? neck(h) : big(h, plain), card = h => isUke() ? neck(h, true) : mini(h || '0'.repeat(table[0]?.h.length || 6));
+function how(h) {  // consigne en toutes lettres
+  if (!h) return "Cet instrument n'a pas cette note.";
+  if (isUke()) { const s = nm(opens()[h.s]); return h.f ? `Corde ${s}, case ${h.f}${h.f < 5 ? `, ${FING[h.f]}` : ''}.` : `Corde ${s} à vide.`; }
+  const o = HN.filter((_, j) => h[j] === '0'); return !o.length ? 'Bouche tous les trous.' : o.length === h.length ? 'Ouvre tous les trous.' : 'Ouvre : ' + o.join(', ') + '.';
 }
 const HN = ['haut gauche', 'haut droite', 'bas gauche', 'bas droite', 'pouce gauche', 'pouce droit'];
 let G = [], cur = -1;
 function show(i) {
   cur = i; const c = G[i]; document.querySelectorAll('.c.cur').forEach(x => x.classList.remove('cur')); document.querySelector(`.c[data-g="${i}"]`)?.classList.add('cur'); slip();
-  $('big').innerHTML = big(c?.h); $('liveoca').innerHTML = big(c?.h, true); $('livename').textContent = $('nowname').textContent = c ? nm(c.q) : '—'; const o = c?.h ? HN.filter((_, j) => c.h[j] === '0') : [];
-  $('livehow').textContent = $('nowhow').textContent = !c ? 'Garde au moins une note dans la grille.' : !c.h ? "Ton ocarina n'a pas cette note." : o.length === 0 ? 'Bouche tous les trous.' : o.length === 6 ? 'Ouvre tous les trous.' : 'Ouvre : ' + o.join(', ') + '.';
+  $('big').innerHTML = pic(c?.h); $('liveoca').innerHTML = pic(c?.h, true); $('livename').textContent = $('nowname').textContent = c ? nm(c.q) : '—'; $('livehow').textContent = $('nowhow').textContent = c ? how(c.h) : 'Garde au moins une note dans la grille.';
 }
 function guide() {
   const { out, lost } = line(), F = fingers(); let miss = 0, oct = 0, prev = null, html = '', first = true;
   const med = Math.max(.15, out.map(n => n.d).sort((a, b) => a - b)[Math.floor(out.length * .8)] || 1);
-  G = out.map(n => { const q = place(n.p + S.shift, F); if (!q.h) miss++; if (q.oct) oct++; return { i: n.i, s: n.s, d: n.d, q: q.p, h: q.h, oct: q.oct }; });
-  G.forEach((n, i) => { if (first || n.s - prev > .45) { html += (first ? '' : '</div>') + '<div class="phrase">'; first = false; } prev = n.s + n.d; html += `<button class="c${n.h ? '' : ' no'}" data-g="${i}" aria-label="${nm(n.q)}">${n.h ? mini(n.h) : mini('000000').replace('<svg', '<svg opacity=".25"')}<span>${nm(n.q)}</span><span class="len" style="width:${clamp(n.d / med * 100, 14, 100)}%"></span></button>`; });
+  G = out.map(n => { const q = place(n.p + S.shift, F); if (!q.h) miss++; if (q.oct) oct++; return { i: n.i, s: n.s, d: n.d, q: q.p, h: q.h, oct: q.oct }; }); if (isUke()) route(G);
+  G.forEach((n, i) => { if (first || n.s - prev > .45) { html += (first ? '' : '</div>') + '<div class="phrase">'; first = false; } prev = n.s + n.d; html += `<button class="c${n.h ? '' : ' no'}" data-g="${i}" aria-label="${nm(n.q)}. ${how(n.h)}">${n.h ? card(n.h) : card(null).replace('<svg', '<svg opacity=".25"')}<span>${nm(n.q)}</span><span class="len" style="width:${clamp(n.d / med * 100, 14, 100)}%"></span></button>`; });
   $('cards').innerHTML = html + (first ? '' : '</div>');
   $('tval').textContent = S.shift === 0 ? 'originale' : (S.shift > 0 ? '+' : '−') + Math.abs(S.shift) + ' demi-ton' + (Math.abs(S.shift) > 1 ? 's' : '');
-  const m = ['Hauteur ' + (S.shift ? 'décalée pour ton ocarina.' : "d'origine."), `${G.length - miss} note${G.length - miss > 1 ? 's' : ''} sur ${G.length} jouable${G.length - miss > 1 ? 's' : ''} avec tes doigtés.`];
+  const m = ['Hauteur ' + (S.shift ? 'décalée pour cet instrument.' : "d'origine."), `${G.length - miss} note${G.length - miss > 1 ? 's' : ''} sur ${G.length} jouable${G.length - miss > 1 ? 's' : ''}.`];
   if (oct) m.push(`${oct} changée${oct > 1 ? 's' : ''} d'octave pour rentrer.`); if (miss) m.push('Touche celles en rouge pour les retrouver dans la grille et les corriger.'); if (lost) m.push(`${lost} jouée${lost > 1 ? 's' : ''} en même temps qu'une autre : seule la plus aiguë est gardée.`); 
   $('fit').textContent = m.join(' '); const at = magicOn ? S.notes.indexOf(lastNote()) : sel ?? -1, k = at < 0 ? -1 : G.findIndex(n => n.i === at); show(clamp(k >= 0 ? k : cur, G.length ? 0 : -1, G.length - 1));
 }
-$('cards').onclick = e => { const b = e.target.closest('.c'); if (!b) return; stop(); if (magicOn) { show(+b.dataset.g); if (G[cur].h) beep(G[cur].q); return; } choose(+b.dataset.g, true); if (!G[cur].h) go('corriger'); };
+$('cards').onclick = e => { const b = e.target.closest('.c'); if (!b) return; stop(); if (magicOn) { show(+b.dataset.g); if (G[cur].h) beep(G[cur].q, isUke()); return; } choose(+b.dataset.g, true); if (!G[cur].h) go('corriger'); };
 const turn = d => () => { mark(); S.shift = clamp(S.shift + d, -48, 48); draw(); };
 $('tup').onclick = turn(1); $('tdown').onclick = turn(-1); $('tbest').onclick = () => { mark(); S.shift = best(); draw(); };
 /* le guide et la grille avancent ensemble */
@@ -875,12 +954,12 @@ function cue(t) {  // instant t : curseur, note éclairée dans la grille, doigt
   document.querySelector('#grid .n.play')?.classList.remove('play'); el?.classList.add('play'); row(S.notes[G[g].i]);
 }
 function choose(g, sound) {  // sélectionne la note du guide dans la grille, prête à être corrigée, sans la couper
-  const c = G[g]; if (!c) return; cur = g; sel = c.i; const n = S.notes[c.i]; head = n.s; draw(); row(n); moveHead(n.s, true); if (sound) beep(c.h ? c.q : n.p + S.shift);
+  const c = G[g]; if (!c) return; cur = g; sel = c.i; const n = S.notes[c.i]; head = n.s; draw(); row(n); moveHead(n.s, true); if (sound) beep(c.h ? c.q : n.p + S.shift, isUke());
 }
 const halt = () => { const g = cur, h = head; stop(); if (!magicOn && G[g] && h >= G[g].s - .02) choose(g); };
 const playGuide = () => {
   if (player) { halt(); return; } if (!G.length) return; const l = G.at(-1), from = head > l.s + l.d - .05 ? 0 : head;
-  start({ from, notes: G.filter(n => n.h).map(n => ({ ...n, p: n.q })), orig: null, r: rate, end: l.s + l.d + .15, tick: cue, done: () => { if (head > l.s + l.d - .05) moveHead(0, true); } });
+  start({ from, notes: G.filter(n => n.h).map(n => ({ ...n, p: n.q })), orig: null, r: rate, pluck: isUke(), end: l.s + l.d + .15, tick: cue, done: () => { if (head > l.s + l.d - .05) moveHead(0, true); } });
   lab($('gplay'), 'Arrêter', 'stop'); lab($('gplay2'), 'Arrêter', 'stop'); wake(true);
 };
 $('gplay').onclick = $('gplay2').onclick = playGuide;
@@ -903,8 +982,8 @@ $('pdf').onclick = async () => {
   const list = G.map(n => ({ s: n.s, d: n.d, name: nm(n.q), h: n.h })); $('pdf').disabled = true; m('Préparation du PDF…');
   try {
     if (!self.jspdf) await script('lib/jspdf.umd.min.js');
-    const doc = GuidePDF.make(self.jspdf.jsPDF, { title: t, notes: list, size: psize });
-    m(await give((t.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() || 'Air') + ' - ocarina.pdf', doc.output('blob')) ? 'PDF prêt.' : NODL);
+    const doc = GuidePDF.make(self.jspdf.jsPDF, { title: t, notes: list, size: psize, uke: isUke() ? { names: opens().map(nm).map(x => x.replace('♯', '#')), colors: COLORS, left: inst().left } : null });
+    m(await give((t.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() || 'Air') + (isUke() ? ' - ukulélé.pdf' : ' - ocarina.pdf'), doc.output('blob')) ? 'PDF prêt.' : NODL);
   } catch (e) { console.error(e); m(e?.code === 'declined' ? '' : e?.code === 'rate_limited' ? 'Une demande est déjà ouverte. Attends un instant, puis réessaie.' : e?.code ? "Le téléchargement n'a pas marché ici. Ouvre la page dans un navigateur sur ordinateur." : "Le PDF n'a pas pu être créé. Vérifie ta connexion, puis réessaie."); }
   finally { $('pdf').disabled = false; }
 };
@@ -912,16 +991,49 @@ $('pdf').onclick = async () => {
 /* ---------- doigtés ---------- */
 for (let p = 57; p <= 96; p++) $('base').add(new Option(full(p), p));
 function fdraw() {
-  table.sort((a, b) => a.p - b.p); $('base').value = table.find(f => f.h === '111111')?.p ?? '';
+  const u = isUke(), me = inst(); $('pick').replaceChildren(...insts.map(i => new Option(i.name, i.id))); $('pick').value = me.id;
+  $('insts').replaceChildren(...insts.map(i => { const b = document.createElement('button'); b.textContent = i.name; b.dataset.id = i.id; b.setAttribute('aria-pressed', i === me); return b; }));
+  if (document.activeElement !== $('iname')) $('iname').value = me.name; $('idel').disabled = insts.length < 2; delete $('idel').dataset.sure; $('idel').textContent = 'Retirer cet instrument';
+  $('ocaset').hidden = u; $('ukeset').hidden = !u;
+  if (u) { $('utune').value = me.tune; $('ufret').value = me.frets; $('uleft').checked = me.left; strs(); return; }
+  $('ocamsg').textContent = me.id === 'oca6' ? 'Tableau repris de la notice de ton ocarina 6 trous : la gamme de Do, plus le Fa♯ et le Si♭.' : "Doigtés courants pour ce modèle, à comparer avec sa notice : l'ordre des trous peut changer d'un ocarina à l'autre.";
+  table.sort((a, b) => a.p - b.p); $('base').value = table.find(f => /^1+$/.test(f.h))?.p ?? '';
   $('table').innerHTML = table.map((f, i) => `<div class="f" data-f="${i}"><div class="h">${[...f.h].map((v, j) => `<button data-h="${j}" class="${v === '1' ? 'x' : ''}${j > 3 ? ' th' : ''}" aria-pressed="${v === '1'}" aria-label="${HN[j]}"></button>`).join('')}</div><div><div class="row"><button data-d="-1" aria-label="Note plus grave">−</button><b>${full(f.p)}</b><button data-d="1" aria-label="Note plus aiguë">+</button></div><div class="row" style="margin-top:8px"><button data-mic>Écouter ma note</button><button data-rm aria-label="Supprimer ce doigté">Retirer</button></div></div></div>`).join('');
 }
-const cfg = () => { fdraw(); draw(); db?.doc('config/ocarina').set({ table: table.map(f => ({ ...f })) }).catch(() => {}); };
+const bind = () => { curId = inst().id; table = inst().table || []; };
+const cfg = () => { fdraw(); draw(); db?.doc('config/instruments').set({ list: JSON.parse(JSON.stringify(insts)) }).catch(() => {}); };
+const reshift = v => { S.shift = v; [undo, redo] = [undo, redo].map(l => l.map(u => { const a = JSON.parse(u); a[1] = v; return JSON.stringify(a); })); };
+function use(id) {  // change d'instrument ; chaque air garde un décalage par instrument
+  if (id === curId || !insts.some(i => i.id === id)) return; stop(); untune(); (S.shifts ??= {})[curId] = S.shift; curId = id; bind(); reshift(S.shifts[id] ?? best()); fdraw(); draw();
+}
+const retune = f => { stop(); untune(); f(inst()); S.shift = best(); cfg(); };
+$('pick').onchange = e => use(e.target.value); $('insts').onclick = e => { const b = e.target.closest('button'); if (b) use(b.dataset.id); };
+$('newinst').onchange = e => { const k = e.target.value; e.target.value = ''; if (!model[k]) return; const i = { id: 'i' + Date.now().toString(36), ...model[k]() }; let n = 2; const base = i.name; while (insts.some(x => x.name === i.name)) i.name = base + ' (' + n++ + ')'; insts.push(i); use(i.id); cfg(); $('iname').focus(); $('iname').select(); };
+$('iname').onchange = e => { inst().name = e.target.value.trim() || 'Instrument'; cfg(); };
+$('idel').onclick = e => { if (insts.length < 2) return; if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Retirer pour de bon ?'; return; } const old = curId; use(insts.find(i => i.id !== old).id); insts = insts.filter(i => i.id !== old); delete S.shifts[old]; cfg(); };
+$('utune').onchange = e => retune(i => { i.tune = e.target.value; }); $('ufret').onchange = e => retune(i => { i.frets = +e.target.value; }); $('uleft').onchange = e => { inst().left = e.target.checked; cfg(); };
+
+/* accordeur du ukulélé */
+let tuning = null, aim = null;
+function strs() { $('strs').innerHTML = opens().map((p, i) => `<button data-s="${i}" aria-pressed="${aim === i}" style="background:${COLORS[i]}">${nm(p)}</button>`).join(''); }
+function untune() { if (!tuning) return; clearInterval(tuning.iv); tuning.node.disconnect(); tuning.st.getTracks().forEach(t => t.stop()); tuning = null; aim = null; lab($('tune'), 'Accorder au micro', 'mic'); $('tunemsg').textContent = ''; $('needle').firstChild.style.left = '50%'; if (isUke()) strs(); }
+$('strs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.s; if (tuning) { aim = aim === i ? null : i; strs(); } else beep(opens()[i], true); };
+$('tune').onclick = async () => {
+  if (tuning) { untune(); return; } stop(); let st; try { st = await mic(); } catch { $('tunemsg').textContent = MICNO; return; }
+  const c = audio(), an = c.createAnalyser(), x = new Float32Array(4096), node = c.createMediaStreamSource(st); an.fftSize = 4096; node.connect(an); lab($('tune'), 'Arrêter', 'stop'); $('tunemsg').textContent = 'Pince une corde…'; let last = [];
+  tuning = { st, node, iv: setInterval(() => {
+    an.getFloatTimeDomainData(x); const p = D.pitch(x, c.sampleRate); if (!p) return; last = [...last, p].slice(-5); const m = [...last].sort((a, b) => a - b)[last.length >> 1], o = opens();
+    const i = aim ?? o.reduce((b, q, j) => Math.abs(q - m) < Math.abs(o[b] - m) ? j : b, 0), cents = (m - o[i]) * 100;
+    $('needle').firstChild.style.left = 50 + clamp(cents, -100, 100) * .48 + '%';
+    $('tunemsg').textContent = `Corde ${nm(o[i])} : ` + (Math.abs(cents) <= 6 ? 'juste !' : cents < 0 ? 'trop grave, tends-la un peu.' : 'trop aiguë, détends-la un peu.');
+  }, 110) };
+};
 let hearing = false;
 $('table').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const f = table[+b.closest('.f').dataset.f], d = b.dataset;
   if (d.h != null) { const h = [...f.h]; h[d.h] = h[d.h] === '1' ? '0' : '1'; f.h = h.join(''); }
   else if (d.d) f.p = clamp(f.p + +d.d, 48, 108);
-  else if ('rm' in d) table.splice(table.indexOf(f), 1);
+  else if ('rm' in d) { if (table.length > 1) table.splice(table.indexOf(f), 1); }
   else {
     if (hearing) return; stop(); let st; try { st = await mic(); } catch { b.textContent = 'Micro bloqué'; b.closest('.f').lastChild.append(Object.assign(document.createElement('p'), { className: 'small', textContent: MICNO })); return; }
     hearing = true; b.textContent = 'Souffle…'; const c = audio(), an = c.createAnalyser(), x = new Float32Array(4096), got = [], node = c.createMediaStreamSource(st); an.fftSize = 4096; node.connect(an);
@@ -931,35 +1043,38 @@ $('table').onclick = async e => {
   }
   cfg();
 };
-$('base').onchange = e => { const o = table.find(f => f.h === '111111')?.p ?? table[0]?.p ?? 72, k = +e.target.value - o; table.forEach(f => f.p += k); S.shift = best(); cfg(); };
-$('fadd').onclick = () => { table.push({ h: '111111', p: (table.at(-1)?.p ?? 71) + 1 }); cfg(); }; $('freset').onclick = () => { table = startTable(); cfg(); };
+$('base').onchange = e => { const o = table.find(f => /^1+$/.test(f.h))?.p ?? table[0]?.p ?? 72, k = +e.target.value - o; table.forEach(f => f.p += k); S.shift = best(); cfg(); };
+$('fadd').onclick = () => { table.push({ h: '1'.repeat(table[0]?.h.length || 6), p: (table.at(-1)?.p ?? 71) + 1 }); cfg(); }; $('freset').onclick = () => { const n = table[0]?.h.length || 6; inst().table = table = model[n === 4 ? 'oca4' : 'oca6']().table; cfg(); };
 
 /* ---------- mes airs ---------- */
 let songs = LS.get('oca.songs') || [];
 function lib() {
   $('nosong').hidden = !!songs.length; $('backup').disabled = !songs.length; $('songs').textContent = '';
-  for (const s of songs) { const w = document.createElement('span'), a = document.createElement('button'), x = document.createElement('button'); a.textContent = s.title; a.onclick = () => { stop(); buf = raw = vox = null; magicOn = false; magic = null; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = s.id; S = JSON.parse(JSON.stringify({ title: s.title, dur: s.dur, notes: s.notes, shift: s.shift })); $('title').value = S.title; go('corriger'); draw(); center(); }; x.textContent = '×'; x.setAttribute('aria-label', 'Supprimer ' + s.title); x.onclick = () => { if (x.dataset.sure) { songs = songs.filter(q => q !== s); LS.set('oca.songs', songs); db?.doc('songs/' + s.id).delete().catch(() => {}); if (songId === s.id) songId = null; lib(); } else { x.dataset.sure = 1; x.textContent = 'Supprimer ?'; } }; w.append(a, x); $('songs').append(w); }
+  for (const s of songs) { const w = document.createElement('span'), a = document.createElement('button'), x = document.createElement('button'); a.textContent = s.title; a.onclick = () => { stop(); buf = raw = vox = null; magicOn = false; magic = null; undo = []; redo = []; sel = null; head = 0; cur = 0; songId = s.id; S = JSON.parse(JSON.stringify({ title: s.title, dur: s.dur, notes: s.notes, shift: s.shift, shifts: s.shifts || {} })); S.shift = S.shifts[curId] ?? (curId === (s.inst || 'oca6') ? s.shift : best()); $('title').value = S.title; go('corriger'); draw(); center(); }; x.textContent = '×'; x.setAttribute('aria-label', 'Supprimer ' + s.title); x.onclick = () => { if (x.dataset.sure) { songs = songs.filter(q => q !== s); LS.set('oca.songs', songs); db?.doc('songs/' + s.id).delete().catch(() => {}); if (songId === s.id) songId = null; lib(); } else { x.dataset.sure = 1; x.textContent = 'Supprimer ?'; } }; w.append(a, x); $('songs').append(w); }
 }
 $('title').oninput = () => { S.title = $('title').value; persist(); };
 $('save').onclick = async () => {
-  songId ??= 's' + Date.now().toString(36); const s = { id: songId, title: $('title').value.trim() || 'Sans titre', dur: S.dur, shift: S.shift, at: Date.now(), notes: S.notes.map(n => ({ s: +n.s.toFixed(3), d: +n.d.toFixed(3), p: n.p, a: +n.a.toFixed(2), on: !!n.on })) };
+  songId ??= 's' + Date.now().toString(36); const s = { id: songId, title: $('title').value.trim() || 'Sans titre', dur: S.dur, shift: S.shift, inst: curId, shifts: { ...S.shifts, [curId]: S.shift }, at: Date.now(), notes: S.notes.map(n => ({ s: +n.s.toFixed(3), d: +n.d.toFixed(3), p: n.p, a: +n.a.toFixed(2), on: !!n.on })) };
   songs = [s, ...songs.filter(q => q.id !== s.id)]; LS.set('oca.songs', songs); lib(); persist(); $('saved').textContent = 'Enregistrement…';
   try { if (db) await db.doc('songs/' + s.id).set(s); $('saved').textContent = db ? 'Enregistré.' : 'Enregistré sur cet appareil.'; navigator.storage?.persist?.(); } catch { $('saved').textContent = 'Enregistré sur cet appareil seulement.'; }
 };
-$('backup').onclick = async () => { try { if (!await give('Atelanira - mes airs.json', new Blob([JSON.stringify({ app: 'Atelanira', v: 1, songs, table })], { type: 'application/json' }))) toast(NODL); } catch (e) { if (e?.code !== 'declined') toast(NODL); } };
+$('backup').onclick = async () => { try { if (!await give('Atelanira - mes airs.json', new Blob([JSON.stringify({ app: 'Atelanira', v: 2, songs, insts })], { type: 'application/json' }))) toast(NODL); } catch (e) { if (e?.code !== 'declined') toast(NODL); } };
 async function restore(f) {  // fichier « mes airs » d'un autre appareil
   let d; try { d = JSON.parse(await f.text()); } catch {}
   const ok = (d?.songs || []).filter(s => typeof s?.id === 'string' && /^\w{1,40}$/.test(s.id) && +s.dur > 0 && Array.isArray(s.notes) && s.notes.every(n => [n.s, n.d, n.p, n.a].every(Number.isFinite)));
   if (d?.app !== 'Atelanira' || !ok.length) { say("Ce fichier ne contient pas d'airs Atelanira."); return; }
-  const clean = ok.map(s => ({ id: s.id, title: String(s.title || 'Sans titre').slice(0, 60), dur: +s.dur, shift: Math.round(+s.shift || 0), at: +s.at || Date.now(), notes: s.notes.map(n => ({ s: n.s, d: n.d, p: Math.round(n.p), a: n.a, on: !!n.on })) }));
+  const clean = ok.map(s => ({ id: s.id, title: String(s.title || 'Sans titre').slice(0, 60), dur: +s.dur, shift: Math.round(+s.shift || 0), inst: /^\w{1,40}$/.test(s.inst) ? s.inst : 'oca6', shifts: Object.fromEntries(Object.entries(s.shifts || {}).filter(([k, v]) => /^\w{1,40}$/.test(k) && Number.isFinite(v)).map(([k, v]) => [k, Math.round(v)])), at: +s.at || Date.now(), notes: s.notes.map(n => ({ s: n.s, d: n.d, p: Math.round(n.p), a: n.a, on: !!n.on })) }));
   songs = [...clean, ...songs.filter(q => !clean.some(s => s.id === q.id))].sort((a, b) => b.at - a.at); LS.set('oca.songs', songs); lib();
-  if (Array.isArray(d.table) && d.table.length && d.table.every(f => /^[01]{6}$/.test(f.h) && Number.isFinite(f.p))) { table = d.table.map(f => ({ h: f.h, p: Math.round(f.p) })); cfg(); }
+  const more = vet(d.insts || (d.table ? [{ id: 'oca6', type: 'oca', name: inst().id === 'oca6' ? inst().name : 'Ocarina 6 trous', table: d.table }] : []));
+  if (more.length) { insts = [...insts.map(i => more.find(m => m.id === i.id) || i), ...more.filter(m => !insts.some(i => i.id === m.id))]; bind(); cfg(); }
   if (db) for (const s of clean) await db.doc('songs/' + s.id).set(s).catch(() => {}); say(clean.length > 1 ? clean.length + ' airs importés.' : 'Un air importé.');
 }
 (async () => {
   try { db = await self.claude?.use?.('db') ?? null; if (!db) return;
     db.collection('songs').onSnapshot(q => { if (q.metadata?.fromCache && !q.docs.length) return; songs = q.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.at - a.at); LS.set('oca.songs', songs); lib(); }, () => {});
-    const c = await db.doc('config/ocarina').get(); if (c.exists && c.data().table?.length) { table = c.data().table.map(f => ({ ...f })); fdraw(); draw(); }
+    const c = await db.doc('config/instruments').get(), was = curId; let l = c.exists ? vet(c.data().list) : [];
+    if (!l.length) { const o = await db.doc('config/ocarina').get(); if (o.exists) l = vet([{ id: 'oca6', type: 'oca', name: 'Ocarina 6 trous', table: o.data().table }]); if (l.length) l = [...l, ...insts.filter(i => i.id !== 'oca6')]; }
+    if (l.length) { insts = l; bind(); if (curId !== was) reshift(S.shifts?.[curId] ?? best()); fdraw(); draw(); }
   } catch {}
 })();
 
@@ -971,10 +1086,10 @@ $('from').oninput = $('len').oninput = () => { stop(); trimmed(); };
 $('hear').onclick = async () => { if (player) { stop(); return; } const [f, l] = range(), c = audio(), n = c.createBufferSource(), out = c.createGain(); n.buffer = full0.d; n.connect(out).connect(c.destination); n.start(0, f, l); lab($('hear'), 'Arrêter'); const me = player = { nodes: [n], out, done: () => lab($('hear'), "Écouter l'extrait") }; n.onended = () => { if (player === me) stop(); }; };
 const wro = new ResizeObserver(trimmed); wro.observe($('wave'));
 /* onglets du smartphone, disposition du PC */
-const go = v => { document.body.dataset.view = v; for (const b of document.querySelectorAll('#tabs button')) b.toggleAttribute('aria-current', false), b.dataset.go === v && b.setAttribute('aria-current', 'page'); if (!S || wide.matches) return; if (v === 'corriger') { draw(); const c = G[cur]; if (c) { row(S.notes[c.i]); moveHead(head, true); } navs(); } else if (v === 'jouer') slip(); else if (v === 'capter') trimmed(); };
+const go = v => { document.body.dataset.view = v; untune(); for (const b of document.querySelectorAll('#tabs button')) b.toggleAttribute('aria-current', false), b.dataset.go === v && b.setAttribute('aria-current', 'page'); if (!S || wide.matches) return; if (v === 'corriger') { draw(); const c = G[cur]; if (c) { row(S.notes[c.i]); moveHead(head, true); } navs(); } else if (v === 'jouer') slip(); else if (v === 'capter') trimmed(); };
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.go); };
 $('fix').onclick = () => { stop(); if (G[cur]) choose(cur); go('corriger'); };
-$('fopen').onclick = () => { document.body.classList.toggle('fing'); }; $('fclose').onclick = () => document.body.classList.remove('fing');
+$('fopen').onclick = () => { document.body.classList.toggle('fing'); untune(); }; $('fclose').onclick = () => { document.body.classList.remove('fing'); untune(); };
 function arrange() {  // les mêmes éléments, rangés selon l'écran
   const pc = wide.matches; RH = pc ? 22 : 28; $(pc ? 'strip' : 'strip2').append($('cards')); if (pc) $('fopen').before($('out')); else $('jouer').append($('out'));
   if (S) { draw(); center(); slip(); }
@@ -986,8 +1101,14 @@ let tall = 0; const hro = new ResizeObserver(() => { const h = $('roll').clientH
 function zoomAt(k, x) { const s = $('scroll'), b = s.getBoundingClientRect(), t = (s.scrollLeft + x - b.left) / zoom; zoom = clamp(zoom * k, 25, 300); draw(); s.scrollLeft = t * zoom - (x - b.left); }
 $('rollbox').addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX); } }, { passive: false });
 let pinch = 0; const gap = e => Math.abs(e.touches[0].clientX - e.touches[1].clientX) + 40;
-$('roll').addEventListener('touchstart', e => { pinch = e.touches.length === 2 ? gap(e) : 0; }, { passive: true });
-$('roll').addEventListener('touchmove', e => { if (e.touches.length !== 2 || !pinch || drag?.moved) return; e.preventDefault(); const g = gap(e); if (Math.abs(g / pinch - 1) > .06) { zoomAt(g / pinch, (e.touches[0].clientX + e.touches[1].clientX) / 2); pinch = g; } }, { passive: false });
+$('roll').addEventListener('touchstart', e => {  // un second doigt annule le déplacement de note en cours
+  pinch = e.touches.length === 2 ? gap(e) : 0; if (!pinch) return;
+  for (const t of e.touches) if (t.target.closest?.('.n')) t.target.addEventListener('touchmove', spread, { passive: false });  // la note touchée est redessinée pendant le zoom : on l'écoute directement
+  if (!drag) return;
+  const d = drag; drag = null; $('grid').classList.remove('drag'); unhint(); if (d.moved) swap(undo, []);
+}, { passive: true });
+const spread = e => { if (e.touches.length !== 2 || !pinch) return; e.preventDefault(); const g = gap(e); if (Math.abs(g / pinch - 1) > .06) { zoomAt(g / pinch, (e.touches[0].clientX + e.touches[1].clientX) / 2); pinch = g; } };
+$('roll').addEventListener('touchmove', spread, { passive: false });
 
 /* raccourcis clavier */
 document.addEventListener('keydown', e => {
@@ -1015,8 +1136,8 @@ async function shared() {  // son reçu par « Partager vers Atelanira » (Andro
   const c = await caches.open('atelanira-partage'), r = await c.match('son'); if (!r) return; await c.delete('son'); go('capter'); open(await r.blob(), decodeURIComponent(r.headers.get('X-Nom') || 'Air partagé').replace(/\.[^.]+$/, '').slice(0, 60));
 }
 
-const boot = d => { const o = d?.S ? d : LS.get('oca.cur'); S = o?.S?.notes ? o.S : sample(); table = o?.table?.length ? o.table : startTable(); songId = o?.songId ?? null; if (S.demo && !o) S.shift = best(); $('title').value = S.title; cur = 0; fdraw(); draw(); center(); lib(); };
-const hot = self.claude?.hot; hot?.snapshot?.(() => ({ S, table, songId }));
+const boot = d => { const o = d?.S ? d : LS.get('oca.cur'); S = o?.S?.notes ? o.S : sample(); insts = vet(o?.insts); if (!insts.length) insts = starters(vet([{ id: 'oca6', type: 'oca', table: o?.table }])[0]?.table); curId = o?.curId ?? 'oca6'; bind(); songId = o?.songId ?? null; if (S.demo && !o) S.shift = best(); $('title').value = S.title; cur = 0; fdraw(); draw(); center(); lib(); };
+const hot = self.claude?.hot; hot?.snapshot?.(() => ({ S, insts, curId, songId }));
 arrange(); boot(); go('capter'); if (alone) shared().catch(console.error); hot?.ready?.(d => d?.S && boot(d));
 }
 </script>

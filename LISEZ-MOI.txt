@@ -37,6 +37,19 @@ sur l'autre. Fais la même chose de temps en temps pour avoir une copie :
 effacer les données du navigateur efface aussi les airs.
 
 
+LES INSTRUMENTS
+
+Onglet « Instruments » : ocarina 6 trous (doigtés de ta notice), ocarina
+4 trous (à comparer avec sa notice), ukulélé avec accordeur. Ils sont inclus
+dans le fichier créé par « Sauvegarder mes airs ».
+
+
+METTRE À JOUR UNE VERSION DÉJÀ EN LIGNE
+
+Remplace index.html et manifest.json : c'est tout ce qui a changé dans la
+version avec instruments. Tes airs restent sur tes appareils.
+
+
 MODIFIER L'APPLICATION
 
 index.html           les deux versions (PC et smartphone) et tout le code

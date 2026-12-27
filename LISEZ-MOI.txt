@@ -1,0 +1,54 @@
+ATELANIRA, l'atelier ocarina
+© 2026 LEROY Aurélien. Tous droits réservés.
+
+
+METTRE L'APPLICATION EN LIGNE
+
+Une application installable (PWA) doit être servie par un site en https.
+Ouvrir index.html par un double-clic ne suffit pas : le micro, l'installation
+et l'usage hors connexion ne marcheraient pas.
+
+1. Mets tout le contenu de ce dossier chez un hébergeur de fichiers simples
+   (GitHub Pages, Netlify, Cloudflare Pages, ou ton propre serveur en https).
+   Garde les dossiers « lib » et « icons » à côté de index.html.
+   Le plus gros fichier fait 15 Mo.
+2. Ouvre l'adresse obtenue.
+
+Pour essayer sur ton PC sans hébergeur (avec Python installé), ouvre un
+terminal dans ce dossier et tape :   python -m http.server 8000
+Puis va sur   http://localhost:8000
+
+
+INSTALLER
+
+PC (Chrome, Edge)      bouton « Installer » en haut de l'application.
+Android (Chrome)       bouton « Installer » en haut de l'application.
+iPhone, iPad (Safari)  bouton Partager, puis « Sur l'écran d'accueil ».
+
+Après une première ouverture, l'application marche sans connexion.
+L'isolateur de chant (25 Mo) est gardé après sa première utilisation.
+
+
+RETROUVER TES AIRS
+
+Les airs sont gardés sur chaque appareil, dans le navigateur. Pour les
+transférer : « Sauvegarder mes airs » sur l'un, puis « Importer un fichier »
+sur l'autre. Fais la même chose de temps en temps pour avoir une copie :
+effacer les données du navigateur efface aussi les airs.
+
+
+MODIFIER L'APPLICATION
+
+index.html           les deux versions (PC et smartphone) et tout le code
+manifest.json        nom, couleurs et icônes de l'application installée
+sw.js                fonctionnement hors connexion
+lib/                 moteurs de détection, PDF, police
+icons/               icônes et captures d'écran
+
+Si tu changes un fichier de « lib », augmente le numéro VERSION dans sw.js :
+les appareils déjà installés prendront alors la nouvelle version.
+
+
+COMPOSANTS D'AUTRES AUTEURS
+
+Voir LICENCES.txt, à laisser avec l'application.
